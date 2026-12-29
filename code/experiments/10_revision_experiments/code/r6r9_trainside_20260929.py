@@ -26,7 +26,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ.setdefault("OMP_NUM_THREADS", "10")
 import sys, json, time, itertools, traceback, warnings
 from pathlib import Path
-ROOT = Path("/home/zeyu/projects/adaptive-faithfulness-router-v2")
+ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2")
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 warnings.filterwarnings("ignore")
 

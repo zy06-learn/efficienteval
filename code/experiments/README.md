@@ -62,7 +62,7 @@ the operating point is not dominated. Universal superiority is not claimed.
 
 Experiments added after the 2026-08-30 release. `10_` holds the revision runs behind the
 per-corpus, transfer, mixture, pool-sensitivity, ADR-v1 and significance tables, with the scripts
-exactly as they ran; `11_` answers a reviewer question about how much target-corpus data the
+as they ran (only the home directory in their paths is replaced); `11_` answers a reviewer question about how much target-corpus data the
 router needs before it beats a fixed verifier selected with the same data, and runs from this
 layout. Each has its own `README.md`.
 
@@ -201,7 +201,7 @@ Every script resolves its paths from environment variables, falling back to the 
 
 | variable | what it points at | default |
 |---|---|---|
-| `AFR_ROOT` | repository root | `/home/zeyu/projects/adaptive-faithfulness-router-v2` |
+| `AFR_ROOT` | repository root | `/home/user/projects/adaptive-faithfulness-router-v2` |
 | `AFR_PYTHON` | interpreter used by the shell launchers | the venv on the original machine |
 | `HF_HUB` | Hugging Face snapshot cache | `~/.cache/huggingface/hub` |
 | `ALIGNSCORE_PYTHON` | AlignScore's separate environment | the venv on the original machine |

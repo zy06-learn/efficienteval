@@ -6,7 +6,7 @@
 # bootstrap and node-level feature subsampling are the only randomness in the pipeline, so a
 # different scikit-learn build can move the last digits.
 #
-# Recorded environment: dgxspark, NVIDIA GB10, CUDA 13.0, driver 580.142, Python 3.12.
+# Recorded environment: one NVIDIA GB10, CUDA 13.0, driver 580.142, Python 3.12.
 
 numpy==2.3.5
 pandas==3.0.2

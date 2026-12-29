@@ -27,11 +27,11 @@ import pandas as pd
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import roc_auc_score
 
-sys.path.insert(0, "/home/zeyu/projects/adaptive-faithfulness-router-v2/paper_v3")
+sys.path.insert(0, "/home/user/projects/adaptive-faithfulness-router-v2/paper_v3")
 import v3core as V  # noqa: E402
 import core  # noqa: E402
 
-ROOT = Path("/home/zeyu/projects/adaptive-faithfulness-router-v2")
+ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2")
 PART1 = ROOT / "paper_v3" / "artifacts" / "part1_main_pooled_v1"
 PART1C = ROOT / "paper_v3" / "artifacts" / "part1c_main_full_v1"
 RUN = Path(os.environ.get("EXP1P_RUN_DIR", ROOT / "paper_v3" / "runs" / "exp1_paperconfig_20260929"))

@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 D = Path(sys.argv[1] if len(sys.argv) > 1 else
-         "/home/zeyu/projects/adaptive-faithfulness-router-v2/results/day2_v1_trainside_20260929")
+         "/home/user/projects/adaptive-faithfulness-router-v2/results/day2_v1_trainside_20260929")
 BUDGETS = (100, 150, 200, 250, 300, 400, 600)
 summ = json.loads((D / "SUMMARY.json").read_text())
 A = summ["anchors"]

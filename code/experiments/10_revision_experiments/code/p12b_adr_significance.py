@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-ROOT = Path("/home/zeyu/projects/adaptive-faithfulness-router-v2/paper_v3")
+ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2/paper_v3")
 R = ROOT / "artifacts" / "part1c_main_full_v1" / "10_row_level"
 E03 = ROOT / "runs" / "sig_main_v1"
 P12 = ROOT / "runs" / "p12_adr_20260930"

@@ -119,7 +119,7 @@ are recorded in `MODEL_REVISIONS` in `code/verifier_wrappers/unified_summary_ver
 
 ## Environment
 
-Recorded: dgxspark, NVIDIA GB10, CUDA 13.0, driver 580.142, Python 3.12, vLLM 0.20.0 on the
+Recorded: one NVIDIA GB10, CUDA 13.0, driver 580.142, Python 3.12, vLLM 0.20.0 on the
 V1 engine.
 
 Versions in `requirements.txt` are pinned rather than floated. The gate is sensitive to the

@@ -43,7 +43,7 @@ from scipy.stats import rankdata  # noqa: E402
 from sklearn.ensemble import HistGradientBoostingClassifier  # noqa: E402
 from sklearn.metrics import log_loss, matthews_corrcoef, roc_auc_score  # noqa: E402
 
-V3 = Path("/home/zeyu/projects/adaptive-faithfulness-router-v2/paper_v3")
+V3 = Path("/home/user/projects/adaptive-faithfulness-router-v2/paper_v3")
 sys.path.insert(0, str(V3))
 import v3core as V  # noqa: E402
 import core  # noqa: E402

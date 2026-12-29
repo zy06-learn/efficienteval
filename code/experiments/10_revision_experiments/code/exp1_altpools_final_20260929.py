@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/home/zeyu/projects/adaptive-faithfulness-router-v2")
+ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2")
 RUN = ROOT / "paper_v3" / "runs" / "exp1_altpools_final_20260929"
 os.environ["V3_RUN_DIR"] = str(RUN)
 sys.path.insert(0, str(ROOT / "paper_v3"))

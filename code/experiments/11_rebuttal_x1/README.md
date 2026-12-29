@@ -59,6 +59,7 @@ tolerance is 1e-9; that is what the recorded environment meets. Elsewhere it is 
 `docs/reproducibility.md` for why bit-for-bit equality is not portable). The smoke mode of both
 scripts in this layout was re-run on the recorded environment and passed at 1e-9.
 
-`code/as_run/` holds the two scripts and launchers exactly as they ran in the working tree; their
-sha256 matches `results/*/RUN_INFO.txt`. `code/` holds the same scripts with only the path block
+`code/as_run/` holds the two scripts and launchers as they ran in the working tree, except that the
+home directory in their paths is replaced by `/home/user`; the sha256 in `results/*/RUN_INFO.txt`
+refers to the files before this replacement. `code/` holds the same scripts with only the path block
 rewired to this repository.

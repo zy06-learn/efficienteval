@@ -3,7 +3,7 @@
 factcc+lettuce_v2+wecheck exactly as the finalists were confirmed, and score it by Balance."""
 import os, sys, json
 os.environ["CUDA_VISIBLE_DEVICES"] = ""; os.environ.setdefault("OMP_NUM_THREADS", "10")
-ROOT = "/home/zeyu/projects/adaptive-faithfulness-router-v2"
+ROOT = "/home/user/projects/adaptive-faithfulness-router-v2"
 sys.path.insert(0, ROOT); sys.path.insert(0, ROOT + "/scripts")
 from pathlib import Path
 import numpy as np, pandas as pd

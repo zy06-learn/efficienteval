@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Chain for exp1_paperconfig_20260929.py. Usage: run_exp1_paperconfig_20260929.sh
 set -euo pipefail
-PY=/home/zeyu/projects/NLP_ilp_dpp_mmr_experiment/.venv/bin/python
-SRC=/home/zeyu/projects/adaptive-faithfulness-router-v2/paper_v3
+PY=/home/user/projects/NLP_ilp_dpp_mmr_experiment/.venv/bin/python
+SRC=/home/user/projects/adaptive-faithfulness-router-v2/paper_v3
 S=$SRC/exp1_paperconfig_20260929.py
 R=$SRC/runs/exp1_paperconfig_20260929
 L=$R/logs

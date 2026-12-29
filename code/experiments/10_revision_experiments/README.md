@@ -9,14 +9,15 @@ published, and those re-derive the published numbers first and stop if any cell 
 
 | | |
 |---|---|
-| `code/` | Every script that produced a result below, byte-identical to what ran. |
+| `code/` | Every script that produced a result below, as it ran except for the home directory in its paths. |
 | `results/<run>/` | The outputs of one run: CSV/JSON tables, its reproduction gate, logs. |
 
 **About paths.** These scripts ran in the original working tree, before the directories were
 renamed for this release (`paper_v3` → `experiments`, `paper_v2` → `ingest_and_scoring`,
 `paper_v1` → `shared`, `afr_v2` → `verifier_wrappers`; see `../../README.md`). They are kept
-exactly as executed so that the code hashes in the run records stay valid, which means their
-path constants refer to the working tree and need `AFR_ROOT`-style rewiring to run from a fresh
+as executed, except that the home directory in their paths is replaced by `/home/user`; the code
+hashes in the run records refer to the files before this replacement. Their path constants
+refer to the working tree and need `AFR_ROOT`-style rewiring to run from a fresh
 clone. `../11_rebuttal_x1/` shows that rewiring for two scripts and verifies it bit for bit.
 
 ## What each run is, and where it appears in the paper

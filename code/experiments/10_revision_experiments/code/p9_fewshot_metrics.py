@@ -27,7 +27,7 @@ import pandas as pd
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import matthews_corrcoef, roc_auc_score
 
-ROOT = Path(os.environ.get('AFR_ROOT', '/home/zeyu/projects/adaptive-faithfulness-router-v2'))
+ROOT = Path(os.environ.get('AFR_ROOT', '/home/user/projects/adaptive-faithfulness-router-v2'))
 for q in (ROOT, ROOT / 'paper_v2', ROOT / 'paper_v3', ROOT / 'paper_v3' / 'DELIVERABLE' / '08_scripts'):
     sys.path.insert(0, str(q))
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()

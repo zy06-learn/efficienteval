@@ -300,9 +300,10 @@ predictions that produced it and back up to the code revision that ran.
 
 **Two things in the tree are deliberately not tidy.** The provenance files under
 `03_provenance/` and `07_provenance/` record absolute paths on the machine the experiments
-ran on (`/home/zeyu/projects/adaptive-faithfulness-router-v2/…`), under that tree's own
-directory names. They are a historical record of what was executed and are left exactly as
-written, so they do not match the layout above. Every code file now appears exactly once:
+ran on (`/home/user/projects/adaptive-faithfulness-router-v2/…`), under that tree's own
+directory names. They are a historical record of what was executed and are left as written,
+except that the home directory and the host name are replaced by neutral ones, so they do not
+match the layout above. Every code file now appears exactly once:
 three modules (`summary_router_compact16_direct_v1.py`, `pool_gate_sweep_v1.py`,
 `tenfold_v1.py`) used to sit as byte-identical copies in `experiments/08_routing_code/` as well,
 on the belief that the two trees imported them under different names. They did not. Every import
