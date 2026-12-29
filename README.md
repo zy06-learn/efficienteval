@@ -238,7 +238,7 @@ git clone https://github.com/zy06-learn/efficienteval.git
 cd efficienteval
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-./reproduce.sh verify
+bash reproduce.sh verify
 ```
 
 `reproduce.sh verify` checks the artifact manifest and re-fits the Protocol B router from

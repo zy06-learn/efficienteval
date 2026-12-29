@@ -14,7 +14,7 @@ scikit-learn==1.8.0
 scipy==1.17.1
 pyarrow==23.0.1
 
-# Test runner for `./reproduce.sh verify`.
+# Test runner for `bash reproduce.sh verify`.
 pytest==9.0.1
 
 # The frozen feature module `summary_router_compact16_direct_v1` is on the import path of
@@ -22,6 +22,6 @@ pytest==9.0.1
 # level. The reference arm uses neither -- its head is the random forest above, and the
 # features are read from `00_inputs` -- but both must import for the module to load, so
 # they are stage-3 requirements in fact and are declared here rather than left to fail at
-# `./reproduce.sh verify`. The CPU wheel is enough; no model weights are downloaded.
+# `bash reproduce.sh verify`. The CPU wheel is enough; no model weights are downloaded.
 torch==2.11.0
 pysbd==0.3.4

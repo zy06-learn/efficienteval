@@ -18,5 +18,5 @@ corpus, which features carry the signal, and whether the fit has converged.
 [`../README.md`](../README.md).
 
 Code: [`../08_routing_code/part3_extended_v1.py`](../08_routing_code/part3_extended_v1.py)
-and `part3_percorpus_selected_v1.py`. Run with `./reproduce.sh extended phase1` then
+and `part3_percorpus_selected_v1.py`. Run with `bash reproduce.sh extended phase1` then
 `phase2`.

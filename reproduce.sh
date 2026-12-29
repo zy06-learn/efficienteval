@@ -2,13 +2,13 @@
 # Single entry point for this release. Every stage reads AFR_ROOT and AFR_INPUTS, which are
 # set here from the location of this script, so the repository can live anywhere.
 #
-#   ./reproduce.sh verify     manifest check + the bit-for-bit reference gate   (CPU, <1 min)
-#   ./reproduce.sh main       stage 3, main experiment, both protocols          (CPU, hours)
-#   ./reproduce.sh ablation   stage 3, core ablations
-#   ./reproduce.sh extended <phase1|phase2> [smoke]
-#                             stage 3, extended ablations and per-corpus tables
-#   ./reproduce.sh cascade    stage 3, cascade and alternative learners
-#   ./reproduce.sh controls   stage 4, dataset control, few-shot curve, control intervals
+#   bash reproduce.sh verify     manifest check + the bit-for-bit reference gate   (CPU, <1 min)
+#   bash reproduce.sh main       stage 3, main experiment, both protocols          (CPU, hours)
+#   bash reproduce.sh ablation   stage 3, core ablations
+#   bash reproduce.sh extended <phase1|phase2> [smoke]
+#                                stage 3, extended ablations and per-corpus tables
+#   bash reproduce.sh cascade    stage 3, cascade and alternative learners
+#   bash reproduce.sh controls   stage 4, dataset control, few-shot curve, control intervals
 #
 # Stages 1 and 2 (corpus ingest and verifier scoring) need the corpora, GPU model weights,
 # and a running vLLM server. They are documented in docs/reproducibility.md rather than
@@ -16,6 +16,9 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The zip download turns this symlink into a text file; put the link back.
+CONTRACT_LINK="$REPO/code/experiments/cross_stage_contract/part1c_main_full_v1"
+if [ -f "$CONTRACT_LINK" ]; then ln -sfn ../01_main_experiment "$CONTRACT_LINK"; fi
 export AFR_ROOT="$REPO/code"
 export AFR_INPUTS="$AFR_ROOT/experiments/00_inputs"
 export AFR_PYTHON="${AFR_PYTHON:-$(command -v python3)}"
@@ -43,7 +46,7 @@ case "$1" in
     # run_part3_v1.sh takes <run_dir> <phase1|phase2> [smoke]; there is no default phase.
     case "${2:-}" in
       phase1|phase2) ;;
-      *) echo "usage: ./reproduce.sh extended <phase1|phase2> [smoke]" >&2; exit 1 ;;
+      *) echo "usage: bash reproduce.sh extended <phase1|phase2> [smoke]" >&2; exit 1 ;;
     esac
     exec bash "$SCRIPTS/run_part3_v1.sh" "$RUNS/part3_extended_v1" "$2" "${3:-0}"
     ;;

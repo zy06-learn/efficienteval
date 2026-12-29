@@ -13,4 +13,4 @@ comparison for that choice: they are allowed more than one call, and the latency
 what that costs.
 
 Code: [`../08_routing_code/part4_cascade_v1.py`](../08_routing_code/part4_cascade_v1.py).
-Run with `./reproduce.sh cascade`, which waits on Part 3's completion marker.
+Run with `bash reproduce.sh cascade`, which waits on Part 3's completion marker.

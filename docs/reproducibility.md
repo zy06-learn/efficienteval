@@ -11,7 +11,7 @@ removed and 59 of the original 256 columns kept.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-./reproduce.sh verify
+bash reproduce.sh verify
 ```
 
 Expected output ends with a delta inside the tolerance in force:
@@ -48,7 +48,7 @@ portable, so the gate has two levels:
   measured cross-platform delta with room to spare. A drifted dependency, a missing module, or
   a genuine change to the pipeline still fails it -- those move the result by far more than
   1e-4.
-- **Strict** (`AFR_STRICT_GATE=1 ./reproduce.sh verify`). Tolerance zero, bit-for-bit. This is
+- **Strict** (`AFR_STRICT_GATE=1 bash reproduce.sh verify`). Tolerance zero, bit-for-bit. This is
   the standard the release was held to on the recorded environment, and it is the one to use
   when re-running there.
 
@@ -64,10 +64,10 @@ checked.
 ## Full stage 3
 
 ```bash
-./reproduce.sh main        # main tables, both protocols
-./reproduce.sh ablation    # core ablations
-./reproduce.sh extended    # extended ablations and per-corpus tables
-./reproduce.sh cascade     # cascade and alternative learners
+bash reproduce.sh main        # main tables, both protocols
+bash reproduce.sh ablation    # core ablations
+bash reproduce.sh extended phase1    # extended ablations and per-corpus tables; then phase2
+bash reproduce.sh cascade     # cascade and alternative learners
 ```
 
 Each writes to `runs/<stage>/` and is resumable: a stage that already wrote its `.done`
@@ -79,7 +79,7 @@ lattice, which is enough to check that the plumbing works.
 ## Stage 4
 
 ```bash
-./reproduce.sh controls
+bash reproduce.sh controls
 ```
 
 Runs the dataset control, the few-shot curve, and the significance bootstrap. All CPU.

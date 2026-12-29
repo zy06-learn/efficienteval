@@ -168,15 +168,15 @@ inherited contract does not match field by field.
 Each experiment is a launcher plus a run directory. From `experiments/`:
 
 ```bash
-./run_part1c_full_v1.sh $PWD/runs/rerun_main 0
+bash 08_routing_code/run_part1c_full_v1.sh $PWD/runs/rerun_main 0
 ```
 
 ```bash
-./run_part2_ablation_v1.sh $PWD/runs/rerun_ablation 0
+bash 08_routing_code/run_part2_ablation_v1.sh $PWD/runs/rerun_ablation 0
 ```
 
 ```bash
-./run_part3_v1.sh $PWD/runs/rerun_extended phase1 0
+bash 08_routing_code/run_part3_v1.sh $PWD/runs/rerun_extended phase1 0
 ```
 
 Stages are checkpointed with `.done` markers, so an interrupted run resumes at the stage it
@@ -184,7 +184,7 @@ stopped in. Every run asserts the inherited contract before fitting anything and
 reference arm must reproduce the main experiment exactly, so a silent drift cannot pass.
 
 The interpreter is whatever `AFR_PYTHON` names, defaulting to `python3`; from the repository
-root, `./reproduce.sh` sets it and the other variables for you. Everything is CPU only. No GPU
+root, `bash reproduce.sh` sets it and the other variables for you. Everything is CPU only. No GPU
 is needed to reproduce any table here, because the verifier scores and latencies are frozen
 inputs.
 
