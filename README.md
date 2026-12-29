@@ -158,6 +158,10 @@ Three mechanisms, none of them optional:
 
 ## Results
 
+> **Correction, 2026-12-29.** The test-side scores of HHEM and part of the test-side latencies of
+> HHEM, WeCheck, FactCG and MiniCheck-DBTA were wrong and have been corrected. The router's results
+> are unchanged. See [`12_correction/`](code/experiments/12_correction/README.md).
+
 ### Protocol A: grouped ten-fold rotation, 8,512 rows / 1,535 groups, ten seeds
 
 | System | AUROC | SD | End-to-end | AURC | Macro |
@@ -270,6 +274,7 @@ needs no GPU, no model downloads, and no corpus access.
         ├── 09_live_and_controls/   stage 4: live re-run and the three controls, code and results
         ├── 10_revision_experiments/  added during revision: per-corpus, transfer, mixtures, pool, ADR-v1, significance
         ├── 11_rebuttal_x1/         rebuttal: router vs. a fixed verifier chosen with the same target labels
+        ├── 12_correction/          corrected test-side scores and latencies of four fixed verifiers
         └── cross_stage_contract/   the frozen configuration every stage reads
 ```
 
@@ -339,7 +344,7 @@ the same context budget, and the protocol says so.
 | `summary_router_compact16_direct_v1.py` | 1907 | The larger of the two feature extractors: tokenisation, sentence splitting, entity and numeric-value spans, a local BM25/IDF index, and the seventeen compact features — three of which are in the frozen six. Also builds and validates the grouped folds. |
 | `router_feature_learnability.py` | 1028 | The other feature extractor (`bm25_mean3`, `entity_coverage`, `year_count` come from here) plus the learnability diagnostics: ROUGE-L, retrieval features, selective targets, direct and sequential policy evaluation, operating-point selection, and cross-fitted LR/HGB probes. |
 | `primary_scoring.py` | 357 | HHEM's chunked scorer, the primary scorer factory, input-manifest and frame validation, balanced smoke selection, native-column expansion. |
-| `candidate_verifiers.py` | 405 | FactCG, HHEM, AlignScore (through a persistent worker), FENICE. |
+| `candidate_verifiers.py` | 410 | FactCG, HHEM, AlignScore (through a persistent worker), FENICE. |
 | `additional_verifier_scorers_v1.py` | 449 | WeCheck, Granite-Guardian-3.2 factuality, Granite-Guardian-4.1 groundedness, and the structured judge API, with support probability read from top logprobs. |
 | `extended_scorers.py` | 332 | LettuceDetect-v2, Granite-Guardian-3.2-3b-a800m, AttrScore-Flan-T5, with tokenizer-window splitting and native outputs preserved. |
 | `minicheck_scorers.py` | 179 | Both MiniCheck variants, aligned with the official EMNLP 2024 inference code: newlines preserved, NLTK splitting, 500-word (Flan-T5) or 400-token (DeBERTa) chunks, `eos_token` join, max-aggregation, and the `"predict: "` prefix on the Flan-T5 path. |

@@ -127,7 +127,7 @@ Paired intervals for OURS minus the arm, source-group cluster bootstrap, 2,000 d
 
 In neither protocol is any fixed verifier both more accurate and cheaper than OURS, so the
 operating point is not dominated. Under end-to-end accounting the only verifiers cheaper than
-OURS are FactKB, FactCC and Lettuce-v2, all separably worse in quality.
+OURS are FactKB, FactCC, Lettuce-v2 and HHEM, all separably worse in quality.
 
 ## Calibration and thresholds
 
@@ -137,8 +137,8 @@ Both stage-1 and stage-2 probabilities are stored.
 
 Isotonic regression is monotone but not order-preserving: PAVA pools the score regions where
 the empirical label rate runs backwards, and pairs inside a pooled block become ties worth 0.5,
-so a block contributing less than 0.5 gains. Stage 2 therefore moves AUROC in both directions
-and moves it most for the weakest verifiers — HHEM gains `+0.01846` in A and `+0.03609` in B.
+so a block contributing less than 0.5 gains. Stage 2 therefore moves AUROC in both directions;
+the largest changes are `+0.00889` for Granite-3.2-8b in A and `-0.01962` for HHEM in B.
 For the router it costs `-0.00353` in B, gains `+0.00248` in A where it also has to put ten
 rotations on a common scale, and buys `-0.075` to `-0.080` ECE.
 

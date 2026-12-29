@@ -51,11 +51,11 @@ TOKENIZER_HINT = {}
 
 # HHEM ships custom modelling code; newer transformers expects every PreTrainedModel to expose
 # `all_tied_weights_keys`, which that vendored class predates. Supplying the attribute as a class
-# default restores loading without touching the vendored file or the model weights.
+# default lets the checkpoint load, but does not tie its encoder embedding; HHEMScorer does that.
 try:
     import transformers
     if not hasattr(transformers.PreTrainedModel, "all_tied_weights_keys"):
-        transformers.PreTrainedModel.all_tied_weights_keys = None
+        transformers.PreTrainedModel.all_tied_weights_keys = {}
 except Exception as _e:
     print("transformers compat shim skipped:", _e)
 

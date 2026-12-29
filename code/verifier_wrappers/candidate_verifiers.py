@@ -157,7 +157,12 @@ class HHEMScorer:
             HHEM_MODEL_ID,
             revision=HHEM_REVISION,
             trust_remote_code=True,
-        ).to(device).eval()
+        )
+        # transformers 5 does not tie the encoder embedding of this checkpoint to `shared`: it
+        # stays at zero and every pair receives the same score. Tie it explicitly.
+        t5 = self.model.t5.transformer
+        t5.encoder.embed_tokens = t5.shared
+        self.model = self.model.to(device).eval()
         self.model_id = f"{HHEM_MODEL_ID}@{HHEM_REVISION}"
 
     def score_batch(self, docs: list[str], claims: list[str]) -> list[dict[str, Any]]:

@@ -154,8 +154,8 @@ fixed verifier 不算特征、不跑 RF 头，它的端到端成本就是 verifi
 
 ### 操作点不被支配（端到端口径下重新核过）
 
-端到端口径下比 OURS 便宜的只有 FactKB (37.01)、FactCC (37.60)、Lettuce-v2 (61.61)，三者
-AUROC 分别 0.763 / 0.571 / 0.600，**全部显著更差**。比 OURS 准的只有 Qwen30-fast，贵一倍且
+端到端口径下比 OURS 便宜的只有 FactKB (37.01)、FactCC (37.60)、Lettuce-v2 (61.61)、HHEM (77.68)，四者
+AUROC 分别 0.763 / 0.571 / 0.600 / 0.688，**全部显著更差**。比 OURS 准的只有 Qwen30-fast，贵一倍且
 不显著。A 协议同理，且 OURS 是 AUROC 第一。**两个协议都不被支配。**
 
 ---
@@ -200,7 +200,7 @@ OURS (0.02161)；B 里 Qwen30-fast (0.02506) 低于 OURS (0.03883)。旧笔记�
 calibration error" 依然不能写。
 
 stage-2 对 OURS：A 上 AUROC +0.00248、ECE −0.08034；B 上 AUROC −0.00353、ECE −0.07511。
-对最弱的 HHEM 是 A +0.01846 / B +0.03609（PAVA 抹平局部反转区）。
+变化最大的是 A 的 Granite-3.2-8b（+0.00889）和 B 的 HHEM（−0.01962）。
 
 **未调的 0.5 阈值在两个协议上仍是 OURS 的最佳操作点**（A: acc .7407/mcc .4644 vs
 mcc-rule .7379/.4589；B: .7413/.5125 vs .7365/.5061）。primary 仍保持 `mcc` 不变，这个

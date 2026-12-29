@@ -67,7 +67,7 @@ A,all15,cogensumm,7,2,factcg,0.8429680759275238
 A,pool3,cogensumm,7,2,granite_guardian_3_1_2b,0.7295081967213115
 A,all15,cogensumm,7,3,wecheck,0.7934727180010199
 A,pool3,cogensumm,7,3,granite_guardian_3_1_2b,0.7067822539520653
-A,all15,cogensumm,7,4,hhem,0.7099507927829415
+A,all15,cogensumm,7,4,qwen30_judge,0.7074904319300164
 A,pool3,cogensumm,7,4,granite_guardian_3_1_2b,0.626571897211591
 A,all15,cogensumm,7,5,wecheck,0.7675070028011205
 A,pool3,cogensumm,7,5,granite_guardian_3_1_2b,0.7563025210084033
@@ -113,7 +113,7 @@ A,all15,cogensumm,23,5,qwen30_judge,0.8070028011204482
 A,pool3,cogensumm,23,5,granite_guardian_3_1_2b,0.7008403361344538
 A,all15,cogensumm,23,6,factcg,0.8946759259259259
 A,pool3,cogensumm,23,6,granite_guardian_3_1_2b,0.7262731481481481
-A,all15,cogensumm,23,7,hhem,0.6848958333333334
+A,all15,cogensumm,23,7,granite_guardian_3_2_8b_factuality,0.6377314814814815
 A,pool3,cogensumm,23,7,granite_guardian_3_1_2b,0.6192129629629628
 A,all15,cogensumm,23,8,factcg,0.7927777777777778
 A,pool3,cogensumm,23,8,factcc,0.7355555555555556
@@ -129,7 +129,7 @@ A,all15,cogensumm,31,3,factcg,0.8342682304946456
 A,pool3,cogensumm,31,3,factcc,0.7414584395716471
 A,all15,cogensumm,31,4,wecheck,0.8348051948051948
 A,pool3,cogensumm,31,4,granite_guardian_3_1_2b,0.7901298701298701
-A,all15,cogensumm,31,5,hhem,0.6580357142857143
+A,all15,cogensumm,31,5,qwen30_judge,0.6559523809523811
 A,pool3,cogensumm,31,5,granite_guardian_3_1_2b,0.6208333333333333
 A,all15,cogensumm,31,6,factcg,0.8240740740740741
 A,pool3,cogensumm,31,6,granite_guardian_3_1_2b,0.7204861111111112
@@ -153,7 +153,7 @@ A,all15,cogensumm,37,5,qwen30_judge,0.8070325900514579
 A,pool3,cogensumm,37,5,granite_guardian_3_1_2b,0.7655803316180675
 A,all15,cogensumm,37,6,factcg,0.8118572292800967
 A,pool3,cogensumm,37,6,granite_guardian_3_1_2b,0.6382335148215366
-A,all15,cogensumm,37,7,hhem,0.6630252100840336
+A,all15,cogensumm,37,7,minicheck_ft5,0.6369747899159665
 A,pool3,cogensumm,37,7,granite_guardian_3_1_2b,0.5988795518207283
 A,all15,cogensumm,37,8,qwen30_judge,0.7893910860012555
 A,pool3,cogensumm,37,8,granite_guardian_3_1_2b,0.6704331450094161

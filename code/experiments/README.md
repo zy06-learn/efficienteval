@@ -66,6 +66,11 @@ exactly as they ran; `11_` answers a reviewer question about how much target-cor
 router needs before it beats a fixed verifier selected with the same data, and runs from this
 layout. Each has its own `README.md`.
 
+### `12_correction/`
+
+The correction of four fixed verifiers' test-side scores and latencies: what was wrong, which files
+hold the corrected values, and the scripts that rebuild them.
+
 ### `00_inputs/`
 
 The text-free reproduction bundle, 6.3 MB. Keys, labels, the six cheap features and every
