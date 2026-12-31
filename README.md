@@ -1,13 +1,17 @@
-# Cost-Aware Routing of Factuality Verifiers from Cheap Pre-Call Features
+# EfficientEval: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.41846-b31b1b.svg)](https://arxiv.org/abs/2612.41846)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 [![Reproduction gate](https://img.shields.io/badge/reproduction%20gate-passing-brightgreen.svg)](docs/reproducibility.md)
 
-Code and results for **EfficientEval**, a router that picks *which* factuality verifier to
-call for a given (source, summary) pair before any verifier has run, using six features
-computed from the text alone. The write-up is in preparation; this repository is the
-pipeline and the evidence it produced.
+> Zeyu Wang, Guanghua Wang, Kuan Huang, and Xiao Li<br>
+> Planned submission to ACL ARR (January 2027 cycle)<br>
+> [arXiv](https://arxiv.org/abs/2612.41846) · [PDF](https://arxiv.org/pdf/2612.41846) · [HTML](https://arxiv.org/html/2612.41846v1) · [Reproduction guide](docs/reproducibility.md) · [Citation](#citation)
+
+EfficientEval selects one factuality verifier for each source and summary pair
+before running any verifier. It uses six text features to estimate each verifier's
+relative quality and weighs that estimate against measured latency.
 
 A summary-factuality evaluation pipeline usually fixes one verifier and pays its cost on
 every instance. The cost spread across published verifiers is roughly six-fold in
@@ -432,12 +436,20 @@ for what each stage-3 file does.
 See [`docs/reproducibility.md`](docs/reproducibility.md) for the exact commands and for what
 each stage costs.
 
-## Status
+## Citation
 
-The write-up is in preparation. This repository is the code and the results it produced, and
-it is released ahead of the paper so that the numbers below can be checked against a working
-pipeline rather than against prose. Author list and citation details will be added here when
-the paper exists; until then there is nothing to cite but this repository.
+```bibtex
+@article{wang2026efficienteval,
+  title   = {{EfficientEval}: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation},
+  author  = {Wang, Zeyu and Wang, Guanghua and Huang, Kuan and Li, Xiao},
+  journal = {arXiv preprint arXiv:2612.41846},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.41846},
+  url     = {https://arxiv.org/abs/2612.41846}
+}
+```
+
+Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
 ## License
 

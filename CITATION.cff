@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use EfficientEval, please cite the preprint below."
+title: "EfficientEval"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zeyu
+  - family-names: Wang
+    given-names: Guanghua
+  - family-names: Huang
+    given-names: Kuan
+  - family-names: Li
+    given-names: Xiao
+repository-code: "https://github.com/zy06-learn/efficienteval"
+url: "https://arxiv.org/abs/2612.41846"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "EfficientEval: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation"
+  authors:
+    - family-names: Wang
+      given-names: Zeyu
+    - family-names: Wang
+      given-names: Guanghua
+    - family-names: Huang
+      given-names: Kuan
+    - family-names: Li
+      given-names: Xiao
+  year: 2026
+  doi: "10.48550/arXiv.2612.41846"
+  journal: "arXiv preprint arXiv:2612.41846"
+  url: "https://arxiv.org/abs/2612.41846"
