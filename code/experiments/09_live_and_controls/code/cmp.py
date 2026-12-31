@@ -10,7 +10,7 @@ import pandas as pd, numpy as np, sys, glob
 # location rather than hard-coded, so a fresh clone runs without any environment set up.
 _AFR_DEFAULT = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-NEW = os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/rerun_check_v1"
+NEW = os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/rerun_check"
 OLD = os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/ingest_and_scoring/results/p1_scoring"
 print(f"{'verifier':22s} {'n':>5s} {'score 最大|Δ|':>13s} {'完全相等':>8s} {'相关':>7s} "
       f"{'旧延迟':>8s} {'新延迟':>8s}")

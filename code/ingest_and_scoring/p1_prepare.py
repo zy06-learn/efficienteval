@@ -22,7 +22,7 @@ V2 = Path(os.environ["AFR_ROOT"]) / "ingest_and_scoring" if os.environ.get("AFR_
     else Path(__file__).resolve().parent
 sys.path.insert(0, str(V2))
 sys.path.insert(0, str(V2.parent))
-import config_v2 as C
+import data_config as C
 
 t = pd.read_parquet(V2 / "data" / "TEST_SCORING.parquet")
 

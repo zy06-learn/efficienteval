@@ -1,7 +1,7 @@
 # Part 3 扩展消融 — 中文报告
 
-运行：`experiments/runs/part3_extended_v1`
-参照系统：`part1c_main_full_v1`（主实验）
+运行：`experiments/runs/part3_extended`
+参照系统：`part1c_main_full`（主实验）
 Phase 1（Protocol B 全套 + 所有便宜项）：2026-08-17 10:49:45 → 11:01:38，**12 分钟**
 Phase 2（Protocol A 复算）：11:05:40 启动，预计 6 小时
 
@@ -56,7 +56,7 @@ Phase 1 两个门都精确通过。子集格里天然包含参照系统两次—
 
 上表的「语料内最强 fixed」是用**测试集** AUROC 从 15 个里挑的——oracle，不可部署。单独放这一列，表会被读成「固定 verifier 打败路由」，而这不是它证明的东西。
 
-所以我补跑了**可部署**的版本（`E1b`，`part3_percorpus_selected_v1.py`）：用**同一个** fit/validation 切分，在**验证集**上挑最强的单个 verifier，再在测试集上评。两个候选集，因为它们回答不同问题：
+所以我补跑了**可部署**的版本（`E1b`，`part3_percorpus_selected.py`）：用**同一个** fit/validation 切分，在**验证集**上挑最强的单个 verifier，再在测试集上评。两个候选集，因为它们回答不同问题：
 
 | 语料 | 语料内路由 | **验证集选1个（限池内3个）** | 差 | 验证集选1个（全部15个） | 差 | 15选1的延迟 |
 |---|---:|---:|---:|---:|---:|---:|

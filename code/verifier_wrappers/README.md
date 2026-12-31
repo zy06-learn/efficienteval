@@ -8,19 +8,15 @@ records the repository and revision of every one.
 
 | File | What it does |
 |---|---|
-| `unified_scoring.py`, `unified_summary_verifiers_v1.py` | the scoring entry points; `build_scorer` dispatches to a verifier by name |
-| `native_scorers.py`, `minicheck_scorers.py`, `extended_scorers.py`, `additional_verifier_scorers_v1.py` | per-family wrappers |
+| `unified_scoring.py`, `unified_summary_verifiers.py` | the scoring entry points; `build_scorer` dispatches to a verifier by name |
+| `native_scorers.py`, `minicheck_scorers.py`, `extended_scorers.py`, `additional_verifier_scorers.py` | per-family wrappers |
 | `structured_high_judge.py` | the served LLM judges (Qwen30-fast, Qwen30-judge) |
 | `candidate_verifiers.py` | the candidate registry, including which need a persistent worker |
-| `pool_gate_sweep_v1.py`, `pool_gate_sweep_v2.py` | pool selection over verifier subsets |
+| `pool_gate_sweep.py`, `pool_gate_sweep_repeated.py` | pool selection over verifier subsets |
 | `summary_router_compact16_*.py` | the cheap pre-call feature extraction |
-| `tenfold_v1.py` | the grouped ten-fold rotation Protocol A uses |
+| `tenfold.py` | the grouped ten-fold rotation Protocol A uses |
 | `router_feature_learnability.py` | the feature-learnability analysis: ROUGE-L, sentence and entity coverage, and how much of the routing signal each feature carries |
 | `global_gamma_calibration.py`, `primary_scoring.py`, `cascade_primary_assets.py`, `research_freeze.py` | calibration, primary scoring, and the freeze bookkeeping |
-
-Three of these files (`summary_router_compact16_direct_v1.py`, `pool_gate_sweep_v1.py`,
-`tenfold_v1.py`) also exist byte-identically under `../experiments/08_routing_code/`. The two
-trees import them under different module names, so both copies are load-bearing.
 
 **Where the third-party checkouts go.** `candidate_verifiers.py` resolves them to a sibling
 directory, `code/verifiers/`, which is not shipped: each upstream verifier carries its own

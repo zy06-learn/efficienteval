@@ -17,7 +17,7 @@ pyarrow==23.0.1
 # Test runner for `bash reproduce.sh verify`.
 pytest==9.0.1
 
-# The frozen feature module `summary_router_compact16_direct_v1` is on the import path of
+# The frozen feature module `summary_router_compact16_direct` is on the import path of
 # every stage-3 entry point, and it defines a torch MLP and a pysbd segmenter at module
 # level. The reference arm uses neither -- its head is the random forest above, and the
 # features are read from `00_inputs` -- but both must import for the module to load, so

@@ -309,7 +309,7 @@ def draw_convergence() -> None:
 
 
 # ---------------------------------------------------------------- few-shot adaptation
-# Source: experiments/runs/fewshot_frac_v1/FEWSHOT_FRACTION_CURVE.csv
+# Source: experiments/runs/fewshot_frac/FEWSHOT_FRACTION_CURVE.csv
 # Fractions of each corpus's own training pool; ten seeds per point.
 FEWSHOT_FRACS = [0.00, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.70, 0.85, 1.00]
 

@@ -16,7 +16,7 @@ The screen is in `code/experiments/05_pool_provenance/`.
 ## Protocols
 
 Each verifier runs under a declared protocol string, listed in `PROTOCOLS` in
-`code/verifier_wrappers/unified_summary_verifiers_v1.py`. The string is not a label. It fixes the
+`code/verifier_wrappers/unified_summary_verifiers.py`. The string is not a label. It fixes the
 source-window size, the overlap, the aggregation rule, and whether the official prompt
 prefix is applied, and two verifiers with different window caps are not measured under the
 same context budget.
@@ -53,7 +53,7 @@ time. The flags are part of the measurement:
 the 8B Granite, 0.60 for the smaller Granite models.
 
 Model revisions are pinned in `MODEL_REVISIONS` in
-`code/verifier_wrappers/unified_summary_verifiers_v1.py`. Every entry carries a commit hash, not a tag.
+`code/verifier_wrappers/unified_summary_verifiers.py`. Every entry carries a commit hash, not a tag.
 
 ### Prefix caching is why re-runs differ
 

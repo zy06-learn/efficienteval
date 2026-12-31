@@ -2,14 +2,14 @@
 
 ## Status
 
-Authoritative archive for the Part 1 main experiment. Supersedes `part1b_main_clean_v1`
-and `part1_main_pooled_v1`; both are preserved untouched.
+Authoritative archive for the Part 1 main experiment. Supersedes `part1b_main_clean`
+and `part1_main_pooled`; both are preserved untouched.
 
-Immutable source run: `experiments/runs/part1c_main_full_v1`. Wall clock 40 min 39 s, CPU only.
+Immutable source run: `experiments/runs/part1c_main_full`. Wall clock 40 min 39 s, CPU only.
 
 ## What is inherited and what is selected here
 
-Read verbatim from `part1_main_pooled_v1/00_contract/FROZEN_v3.json` and asserted field by
+Read verbatim from `part1_main_pooled/00_contract/FROZEN.json` and asserted field by
 field before anything is fitted, never re-searched:
 
 | | |
@@ -190,7 +190,7 @@ about six times cheaper.
 
 Preflight asserts, and the log records, that: the inherited contract matches the expected pool,
 features, target, learner and beta grid; the verifier set is exactly the fifteen declared in
-`config_v2.VERIFIERS` and contains all pool members; shared's default pool equals the current
+`data_config.VERIFIERS` and contains all pool members; shared's default pool equals the current
 pool while its nine-feature list and its `800/1/sqrt/10` default are unreachable because every
 call site passes features, hyperparameters, target and actions explicitly; the inherited
 contract's `comparison_pool` and `secondary_pool` fields are ignored. The two declared
@@ -224,7 +224,7 @@ pool and are logged so table notes can cite them.
   reverses. Cite the corrected level.
 - **Pool provenance.** The pool was selected in an earlier round on a 6,850-row matrix that shares 54.4%
   of Protocol B's TEST document groups; features and hyperparameters were later reselected on
-  TRAIN alone but the pool never was. `pool_rescreen_v1` closes this by re-running the selection
+  TRAIN alone but the pool never was. `pool_rescreen` closes this by re-running the selection
   on TRAIN only, over all 455 three-verifier subsets, under the current features and
   hyperparameters. The result: the pool sits **on the quality-cost Pareto frontier** (twelve
   frontier pools of 455; seven among the ninety that satisfy the project's declared eligibility
@@ -251,7 +251,7 @@ pool and are logged so table notes can cite them.
 
 ## Downstream
 
-Part 2's ablation (`artifacts/part2_ablation_v1`) uses this archive as its reference system and
+Part 2's ablation (`artifacts/part2_ablation`) uses this archive as its reference system and
 reproduces its OURS row exactly in both protocols. Three of its findings bear on how this
 archive's tables should be read: stage-2 isotonic costs Protocol B `0.00353` AUROC while cutting
 its ECE threefold, three of the six features are not individually separable from noise, and the

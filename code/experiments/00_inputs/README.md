@@ -33,7 +33,7 @@ export AFR_INPUTS=$AFR_ROOT/experiments/00_inputs
 python - <<'PY'
 import sys, numpy as np
 sys.path.insert(0, "08_routing_code"); sys.path.insert(0, "09_live_and_controls/code")
-import v3core as V, core, _contract as C
+import protocol_core as V, core, _contract as C
 from sklearn.metrics import roc_auc_score
 ct = C.load(); POOL, FE, HP = ct["pool"], ct["features"], ct["hp_B"]
 TR, TE, _a, _v = V.load(with_test_labels=True)

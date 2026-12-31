@@ -12,7 +12,7 @@ over from the earlier notes rather than re-verified, that is stated.
 ## The executed path
 
 `../../../ingest_and_scoring/p1_score.py` is the driver. It calls `build_scorer` and `score_frame` from
-`../../../verifiers/unified_summary_verifiers_v1.py`. `build_scorer` dispatches each verifier to one of five
+`../../../verifiers/unified_summary_verifiers.py`. `build_scorer` dispatches each verifier to one of five
 wrappers, and this dispatch is the thing to read first, because the wrapper determines the
 execution pattern, not the model:
 
@@ -160,15 +160,15 @@ latencies, not of the code in this directory.
 | File | Lines | What to read it for |
 |---|---:|---|
 | `../../../ingest_and_scoring/p1_score.py` | 115 | the driver, and how scoring outputs are written |
-| `../../../verifiers/unified_summary_verifiers_v1.py` | 1342 | dispatch, windowing, four of the five wrappers, `score_frame` |
+| `../../../verifiers/unified_summary_verifiers.py` | 1342 | dispatch, windowing, four of the five wrappers, `score_frame` |
 | `../../../verifiers/primary_scoring.py` | 357 | HHEM windowing, and `build_primary_scorer` for hhem / alignscore / factcg / minicheck |
 | `../../../verifiers/unified_scoring.py` | 1682 | FactCC and FactKB pinned scorers |
 | `../../../verifiers/extended_scorers.py` | 332 | Lettuce-v2 scorer |
-| `../../../verifiers/additional_verifier_scorers_v1.py` | 449 | WeCheck scorer |
+| `../../../verifiers/additional_verifier_scorers.py` | 449 | WeCheck scorer |
 | `REGISTRY.md` | — | the verifier registry as maintained in `verifier_wrappers/` |
 
 AlignScore runs in a separate subprocess with its own environment
-(`ALIGNSCORE_PYTHON` in `config_v2.py`), so the external counters see one call for it regardless
+(`ALIGNSCORE_PYTHON` in `data_config.py`), so the external counters see one call for it regardless
 of the `B * n_b` pairs it computes internally. Its cost structure is the one genuinely
 multiplicative case among the fifteen and has to be read from the upstream
 `inference_per_example`, not from this repository.

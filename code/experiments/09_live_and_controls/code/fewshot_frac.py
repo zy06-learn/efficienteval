@@ -32,12 +32,12 @@ for p in (ROOT, ROOT / "ingest_and_scoring", ROOT / "experiments",
           ROOT / "experiments" / "08_routing_code",
           ROOT / "experiments" / "09_live_and_controls" / "code"):
     sys.path.insert(0, str(p))
-OUT = Path(os.environ.get("FS_OUT", ROOT / "experiments" / "runs" / "fewshot_frac_v1"))
+OUT = Path(os.environ.get("FS_OUT", ROOT / "experiments" / "runs" / "fewshot_frac"))
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("V3_RUN_DIR", str(OUT))
 
 import core  # noqa: E402
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import _contract  # noqa: E402
 
 POOL, SEEDS = list(core.ACTIONS), list(V.SEEDS)

@@ -14,14 +14,14 @@ _AFR_DEFAULT = os.path.normpath(
 ROOT = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT))
 for p in (ROOT, ROOT/"ingest_and_scoring", ROOT/"experiments", ROOT/"experiments"/"08_routing_code"):
     sys.path.insert(0, str(p))
-OUT = ROOT/"experiments"/"runs"/"fewshot_v1"; os.environ.setdefault("V3_RUN_DIR", str(OUT))
-import v3core as V, core
+OUT = ROOT/"experiments"/"runs"/"fewshot"; os.environ.setdefault("V3_RUN_DIR", str(OUT))
+import protocol_core as V, core
 from sklearn.metrics import roc_auc_score
 POOL, SEEDS = list(core.ACTIONS), list(V.SEEDS)
-HPB = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full_v1"/"00_contract"/
+HPB = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full"/"00_contract"/
                   "HP_SELECTED.json").read_text())["hyperparameters_B"]
-FEATURES = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full_v1"/"00_contract"/
-                       "INHERITED_FROZEN_v3.json").read_text())["features"]
+FEATURES = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full"/"00_contract"/
+                       "INHERITED_FROZEN.json").read_text())["features"]
 TRAIN, TEST, _A, _v = V.load(with_test_labels=True)
 PAIRS = {"cogensumm": ("cogensumm_val", "cogensumm_test"),
          "frank": ("frank_valid", "frank_test"),

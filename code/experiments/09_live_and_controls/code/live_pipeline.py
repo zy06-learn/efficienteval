@@ -27,19 +27,19 @@ sys.path.insert(0, str(ROOT / "experiments" / "experiments" / "08_routing_code")
 OUT = Path(os.environ["RERUN_OUT"]); OUT.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("V3_RUN_DIR", str(OUT))
 
-import v3core as V, core
-from verifier_wrappers.unified_summary_verifiers_v1 import build_scorer, API_VERIFIERS
+import protocol_core as V, core
+from verifier_wrappers.unified_summary_verifiers import build_scorer, API_VERIFIERS
 
 SEED   = int(os.environ.get("LIVE_SEED", "17"))
 POOL   = list(core.ACTIONS)
-HP     = json.loads((ROOT / "experiments" / "cross_stage_contract" / "part1c_main_full_v1" /
+HP     = json.loads((ROOT / "experiments" / "cross_stage_contract" / "part1c_main_full" /
                      "00_contract" / "HP_SELECTED.json").read_text())
 hp_b   = HP["hyperparameters_B"]
 print("pool:", POOL, "| hp_B:", hp_b, flush=True)
 
 TRAIN, TEST, _ALL, _v = V.load(with_test_labels=True)
-FEATURES = json.loads((ROOT / "experiments" / "cross_stage_contract" / "part1c_main_full_v1" /
-                       "00_contract" / "INHERITED_FROZEN_v3.json").read_text())["features"]
+FEATURES = json.loads((ROOT / "experiments" / "cross_stage_contract" / "part1c_main_full" /
+                       "00_contract" / "INHERITED_FROZEN.json").read_text())["features"]
 print(f"TRAIN {len(TRAIN)}  TEST {len(TEST)}  features {len(FEATURES)}", flush=True)
 
 # ---------- 1. train exactly as the main experiment does (frozen TRAIN scores) ----------

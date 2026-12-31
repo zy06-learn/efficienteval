@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from verifier_wrappers.unified_summary_verifiers_v1 import (  # noqa: E402
+from verifier_wrappers.unified_summary_verifiers import (  # noqa: E402
     API_VERIFIERS,
     CANARY_NAME,
     DATASET_NAME,

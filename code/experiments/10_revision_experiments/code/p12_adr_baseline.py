@@ -11,7 +11,7 @@ Kept from the paper
   * thresholds are chosen by cross-validation on the training portion, maximising AUROC
     under a cost constraint.
 
-Changed because the setting differs (paper/ADR_BASELINE_DESIGN_20260930.md, Sec. 2.2)
+Changed because the setting differs (paper/ADR_BASELINE_DESIGN.md, Sec. 2.2)
   * detectors -> our pool, ordered weakest -> strongest by raw-score AUROC on the training
     portion (factcc < lettuce_v2 < granite_guardian_3_1_2b on TRAIN);
   * features re-implemented on (source, summary): summary dependency depth and entity count,
@@ -43,19 +43,19 @@ from scipy.stats import rankdata  # noqa: E402
 from sklearn.ensemble import HistGradientBoostingClassifier  # noqa: E402
 from sklearn.metrics import log_loss, matthews_corrcoef, roc_auc_score  # noqa: E402
 
-V3 = Path("/home/user/projects/adaptive-faithfulness-router-v2/paper_v3")
+V3 = Path("/home/user/projects/efficienteval/experiments")
 sys.path.insert(0, str(V3))
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import core  # noqa: E402
 
-PART1 = V3 / "artifacts" / "part1_main_pooled_v1"
-PART1C = V3 / "artifacts" / "part1c_main_full_v1"
-ABL = V3 / "runs" / "part2_ablation_v1" / "results"
-OUT = V3 / "runs" / "p12_adr_20260930"
+PART1 = V3 / "artifacts" / "part1_main_pooled"
+PART1C = V3 / "artifacts" / "part1c_main_full"
+ABL = V3 / "runs" / "part2_ablation" / "results"
+OUT = V3 / "runs" / "p12_adr"
 for _d in ("features", "hp", "gates", "B", "A", "report"):
     (OUT / _d).mkdir(parents=True, exist_ok=True)
 
-CONTRACT = json.loads((PART1 / "00_contract" / "FROZEN_v3.json").read_text())
+CONTRACT = json.loads((PART1 / "00_contract" / "FROZEN.json").read_text())
 POOL = list(CONTRACT["pool"])
 SEEDS = list(V.SEEDS)
 HP_SEEDS = SEEDS[:5]                      # same seeds as part1c's head search

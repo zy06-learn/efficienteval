@@ -24,15 +24,15 @@ OUT = Path(os.environ["LIVE_OUT"]); (OUT/"logs").mkdir(parents=True, exist_ok=Tr
 os.environ.setdefault("V3_RUN_DIR", str(OUT))
 STAGE = os.environ.get("LIVE_STAGE", "plan")
 
-import v3core as V, core
-from verifier_wrappers.unified_summary_verifiers_v1 import build_scorer, API_VERIFIERS
+import protocol_core as V, core
+from verifier_wrappers.unified_summary_verifiers import build_scorer, API_VERIFIERS
 
 POOL  = list(core.ACTIONS)
 SEEDS = list(V.SEEDS)
-HPB   = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full_v1"/"00_contract"/
+HPB   = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full"/"00_contract"/
                     "HP_SELECTED.json").read_text())["hyperparameters_B"]
-FEATURES = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full_v1"/"00_contract"/
-                       "INHERITED_FROZEN_v3.json").read_text())["features"]
+FEATURES = json.loads((ROOT/"experiments"/"cross_stage_contract"/"part1c_main_full"/"00_contract"/
+                       "INHERITED_FROZEN.json").read_text())["features"]
 TRAIN, TEST, _A, _v = V.load(with_test_labels=True)
 EV = TEST.reset_index(drop=True)
 N, S = len(EV), len(SEEDS)

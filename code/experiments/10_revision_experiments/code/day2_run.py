@@ -20,7 +20,7 @@ os.environ.setdefault("MKL_NUM_THREADS", "10")
 
 import sys, json, time, itertools, traceback, warnings
 from pathlib import Path
-ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2")
+ROOT = Path("/home/user/projects/efficienteval")
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 warnings.filterwarnings("ignore")
 
@@ -29,13 +29,13 @@ from sklearn.metrics import roc_auc_score
 from sklearn.ensemble import (HistGradientBoostingClassifier, HistGradientBoostingRegressor,
                               RandomForestClassifier, RandomForestRegressor)
 
-from afr_v2 import tenfold_v1 as core
-from afr_v2 import pool_gate_sweep_v1 as v1
-from afr_v2 import pool_gate_sweep_v2 as v2
-from afr_v2 import summary_router_compact16_direct_v1 as base
+from verifier_wrappers import tenfold as core
+from verifier_wrappers import pool_gate_sweep as v1
+from verifier_wrappers import pool_gate_sweep_repeated as v2
+from verifier_wrappers import summary_router_compact16_direct as base
 import night_run as N
 
-OUT = ROOT / "results/day2_v1"
+OUT = ROOT / "results/day2"
 ST = OUT / "status"
 for p in (OUT, ST):
     p.mkdir(parents=True, exist_ok=True)

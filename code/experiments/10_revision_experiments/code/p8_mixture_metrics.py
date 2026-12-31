@@ -49,7 +49,7 @@ def quality(y, p, thr):
 
 
 def load(protocol):
-    d = np.load(ART / 'part1c_main_full_v1' / '10_row_level' / f'probs_{protocol}.npz',
+    d = np.load(ART / 'part1c_main_full' / '10_row_level' / f'probs_{protocol}.npz',
                 allow_pickle=True)
     y = d['y']
     fam = np.array([str(c).split('_')[0] for c in d['corpus']])

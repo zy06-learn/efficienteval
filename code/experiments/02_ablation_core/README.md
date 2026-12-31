@@ -3,7 +3,7 @@
 ## Status
 
 Authoritative ablation archive for the frozen Part 1 system. Source run:
-`experiments/runs/part2_ablation_v1`. Reference system: `part1c_main_full_v1`.
+`experiments/runs/part2_ablation`. Reference system: `part1c_main_full`.
 
 Twenty-five arms, both protocols, ten seeds, plus one free arm recovered from
 part1c's stored stage-1 probabilities. Every arm changes exactly one thing and

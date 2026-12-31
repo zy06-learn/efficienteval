@@ -18,4 +18,4 @@ reader can see this rather than infer it.
 The rescreen is an audit. It does not feed back into the frozen configuration, and no result
 in the paper was reselected using it.
 
-Code: [`../08_routing_code/pool_rescreen_v1.py`](../08_routing_code/pool_rescreen_v1.py).
+Code: [`../08_routing_code/pool_rescreen.py`](../08_routing_code/pool_rescreen.py).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EfficientEval minus each candidate ADR variant (p12), on sig_main.py's own replicates.
 
-Replays E03's generator exactly as sig_cheap_20260929.py does (seed 20260821, 2,000
+Replays E03's generator exactly as sig_cheap.py does (seed 20260821, 2,000
 document-level replicates per protocol, Protocol A first, then B), checks the replay against
 all stored E03 comparisons, and adds three ADR variants per protocol:
   nobudget  -- ADR with no latency budget (its highest-AUROC configuration);
@@ -18,10 +18,10 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-ROOT = Path("/home/user/projects/adaptive-faithfulness-router-v2/paper_v3")
-R = ROOT / "artifacts" / "part1c_main_full_v1" / "10_row_level"
-E03 = ROOT / "runs" / "sig_main_v1"
-P12 = ROOT / "runs" / "p12_adr_20260930"
+ROOT = Path("/home/user/projects/efficienteval/experiments")
+R = ROOT / "artifacts" / "part1c_main_full" / "10_row_level"
+E03 = ROOT / "runs" / "sig_main"
+P12 = ROOT / "runs" / "p12_adr"
 OUT = P12 / "significance"
 OUT.mkdir(parents=True, exist_ok=True)
 B, RNG, M = 2000, np.random.default_rng(20260821), 17

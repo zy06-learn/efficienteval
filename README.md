@@ -81,9 +81,9 @@ which is why the reported latency charges both:
 
 | Feature | What it measures | Computed in |
 |---|---|---|
-| `structured_source_line_ratio` | fraction of source lines that are tables, lists, or short all-caps/colon headers — how much of the document is not prose | `summary_router_compact16_direct_v1.py::_structured_line_ratio` |
-| `entity_value_colocation` | of the (entity, number) pairs in the summary, the fraction whose entity and number both appear in that sentence's top-3 retrieved source sentences. `1.0` when the summary states no such pair | `…direct_v1.py::_row_features` |
-| `conflicting_value_rate` | of the same pairs, the fraction where the evidence sentences carry the entity but a *different* number. `0.0` when there are no pairs | `…direct_v1.py::_row_features` |
+| `structured_source_line_ratio` | fraction of source lines that are tables, lists, or short all-caps/colon headers — how much of the document is not prose | `summary_router_compact16_direct.py::_structured_line_ratio` |
+| `entity_value_colocation` | of the (entity, number) pairs in the summary, the fraction whose entity and number both appear in that sentence's top-3 retrieved source sentences. `1.0` when the summary states no such pair | `…direct.py::_row_features` |
+| `conflicting_value_rate` | of the same pairs, the fraction where the evidence sentences carry the entity but a *different* number. `0.0` when there are no pairs | `…direct.py::_row_features` |
 | `bm25_mean3` | mean BM25 of each summary sentence against its three best-matching source sentences — how well the summary is grounded lexically | `router_feature_learnability.py::_retrieval_features` |
 | `entity_coverage` | fraction of the summary's entities that occur in the source's entity set | `router_feature_learnability.py` |
 | `year_count` | number of years stated in the summary | `router_feature_learnability.py` |
@@ -146,7 +146,7 @@ alternatives (fixed 0.5, Youden, split-conformal) are reported alongside.
 
 ### The data boundary
 
-Stated in [`v3core.py`](code/experiments/08_routing_code/v3core.py) and enforced there rather
+Stated in [`protocol_core.py`](code/experiments/08_routing_code/protocol_core.py) and enforced there rather
 than by convention, because the previous round of this project drifted exactly here:
 
 ```
@@ -170,7 +170,7 @@ Three mechanisms, none of them optional:
   claimed, and two of them also used a β rule already shown to be broken. That class of bug is
   invisible in any one script's output and only surfaces when two tables disagree.
 - **Inherit and assert.** Every experiment reads the frozen contract and compares it field by
-  field before fitting anything (`part1c_main_full_v1.py::preflight`,
+  field before fitting anything (`part1c_main_full.py::preflight`,
   `_contract.py::load`). A drifted pool or feature list raises; it does not warn.
 - **Reproduce the reference arm first.** Any arm that is nominally the main system must land on
   `FROZEN_B_AUROC = 0.8225560999095635` before its own results are believed
@@ -282,7 +282,7 @@ in the CoGenSumm test split. The test side is left intact.
         ├── 08_routing_code/        stage 3: the routing experiments themselves
         ├── 09_live_and_controls/   stage 4: live re-run and the three controls, code and results
         ├── 10_revision_experiments/  added during revision: per-corpus, transfer, mixtures, pool, ADR-v1, significance
-        ├── 11_rebuttal_x1/         rebuttal: router vs. a fixed verifier chosen with the same target labels
+        ├── 11_label_budget/         router vs. a fixed verifier chosen with the same target labels
         ├── 12_correction/          corrected test-side scores and latencies of four fixed verifiers
         ├── 13_zero_shot_normalization/  zero-shot transfer with features normalized within each corpus
         └── cross_stage_contract/   the frozen configuration every stage reads
@@ -310,12 +310,14 @@ predictions that produced it and back up to the code revision that ran.
 
 **Two things in the tree are deliberately not tidy.** The provenance files under
 `03_provenance/` and `07_provenance/` record absolute paths on the machine the experiments
-ran on (`/home/user/projects/adaptive-faithfulness-router-v2/…`), under that tree's own
+ran on (`/home/user/projects/efficienteval/…`), under that tree's own
 directory names. They are a historical record of what was executed and are left as written,
-except that the home directory and the host name are replaced by neutral ones, so they do not
-match the layout above. Every code file now appears exactly once:
-three modules (`summary_router_compact16_direct_v1.py`, `pool_gate_sweep_v1.py`,
-`tenfold_v1.py`) used to sit as byte-identical copies in `experiments/08_routing_code/` as well,
+except that the home directory, the project folders and the host name are replaced by neutral ones, so they do not
+match the layout above. They, the logs and the files under `results/` also keep the earlier file
+names, which had a version or date suffix (`part1c_main_full_v1.py` is now `part1c_main_full.py`,
+`v3core.py` is now `protocol_core.py`). Every code file now appears exactly once:
+three modules (`summary_router_compact16_direct.py`, `pool_gate_sweep.py`,
+`tenfold.py`) used to sit as byte-identical copies in `experiments/08_routing_code/` as well,
 on the belief that the two trees imported them under different names. They did not. Every import
 of all three, in every file, is `from verifier_wrappers import …`; the copies were never loaded
 under any module name, and they have been removed.
@@ -333,9 +335,9 @@ per-directory `README.md`.
 
 | File | Lines | What it does |
 |---|---:|---|
-| `ingest/build_splits_v2.py` | 781 | The only program allowed to read official-test gold. Unifies the four corpora into summary-level binary classification, groups by `content_doc_key` (normalised source content), applies the pre-declared content-hash removal of five RAGTruth rows, and emits `TRAIN` / `TEST` / `TEST_SCORING` / `P1_SCORING_COHORT`. `TEST_SCORING` is a fail-closed projection with every gold-derived field stripped — stage 2 reads that one and cannot reach a label. |
+| `ingest/build_splits.py` | 781 | The only program allowed to read official-test gold. Unifies the four corpora into summary-level binary classification, groups by `content_doc_key` (normalised source content), applies the pre-declared content-hash removal of five RAGTruth rows, and emits `TRAIN` / `TEST` / `TEST_SCORING` / `P1_SCORING_COHORT`. `TEST_SCORING` is a fail-closed projection with every gold-derived field stripped — stage 2 reads that one and cannot reach a label. |
 | `ingest/verifier_cli.py` | 119 | Command-line entry for scoring one verifier over one cohort. |
-| `config_v2.py` | 128 | Frozen protocol inputs for stage 1. Selection outputs stay `None` until stage 3, so stage-1 and stage-2 code fails closed if it tries to obtain a test label through the gold-free asset. |
+| `data_config.py` | 128 | Frozen protocol inputs for stage 1. Selection outputs stay `None` until stage 3, so stage-1 and stage-2 code fails closed if it tries to obtain a test label through the gold-free asset. |
 | `p1_prepare.py` | 65 | Builds the scoring cohort from the sealed test set, and only for rows missing at least one score. FRANK test already carries all fifteen from the frozen run that produced TRAIN; rescoring it would swap frozen numbers for numbers from a different run. |
 | `p1_score.py` | 120 | Scores the test-side cohort, deliberately bypassing the stock entry point — that one validates the presence of `label_supported`, which would mean putting a label column next to test rows during scoring. |
 | `p1_score_local.sh` | 32 | Stage 2a: the nine locally-hosted verifiers. Each writes `status/<name>.done`, so an interrupted run resumes instead of rescoring. |
@@ -350,13 +352,13 @@ the same context budget, and the protocol says so.
 
 | File | Lines | What it does |
 |---|---:|---|
-| `unified_summary_verifiers_v1.py` | 1342 | The scoring harness: `PROTOCOLS`, input preparation, source windowing that preserves the summary, the scorer factory, per-frame scoring, out-of-fold threshold selection, the canary audit, and result finalisation. |
+| `unified_summary_verifiers.py` | 1342 | The scoring harness: `PROTOCOLS`, input preparation, source windowing that preserves the summary, the scorer factory, per-frame scoring, out-of-fold threshold selection, the canary audit, and result finalisation. |
 | `unified_scoring.py` | 1682 | Gold-free, resumable scoring utilities: validates that no forbidden gold column reached the input, hashes and verifies the file inventory, handles reuse of frozen RAGTruth scores, and records GPU metadata and peak memory alongside every score. |
-| `summary_router_compact16_direct_v1.py` | 1907 | The larger of the two feature extractors: tokenisation, sentence splitting, entity and numeric-value spans, a local BM25/IDF index, and the seventeen compact features — three of which are in the frozen six. Also builds and validates the grouped folds. |
+| `summary_router_compact16_direct.py` | 1907 | The larger of the two feature extractors: tokenisation, sentence splitting, entity and numeric-value spans, a local BM25/IDF index, and the seventeen compact features — three of which are in the frozen six. Also builds and validates the grouped folds. |
 | `router_feature_learnability.py` | 1028 | The other feature extractor (`bm25_mean3`, `entity_coverage`, `year_count` come from here) plus the learnability diagnostics: ROUGE-L, retrieval features, selective targets, direct and sequential policy evaluation, operating-point selection, and cross-fitted LR/HGB probes. |
 | `primary_scoring.py` | 357 | HHEM's chunked scorer, the primary scorer factory, input-manifest and frame validation, balanced smoke selection, native-column expansion. |
 | `candidate_verifiers.py` | 410 | FactCG, HHEM, AlignScore (through a persistent worker), FENICE. |
-| `additional_verifier_scorers_v1.py` | 449 | WeCheck, Granite-Guardian-3.2 factuality, Granite-Guardian-4.1 groundedness, and the structured judge API, with support probability read from top logprobs. |
+| `additional_verifier_scorers.py` | 449 | WeCheck, Granite-Guardian-3.2 factuality, Granite-Guardian-4.1 groundedness, and the structured judge API, with support probability read from top logprobs. |
 | `extended_scorers.py` | 332 | LettuceDetect-v2, Granite-Guardian-3.2-3b-a800m, AttrScore-Flan-T5, with tokenizer-window splitting and native outputs preserved. |
 | `minicheck_scorers.py` | 179 | Both MiniCheck variants, aligned with the official EMNLP 2024 inference code: newlines preserved, NLTK splitting, 500-word (Flan-T5) or 400-token (DeBERTa) chunks, `eos_token` join, max-aggregation, and the `"predict: "` prefix on the Flan-T5 path. |
 | `native_scorers.py` | 129 | FactKB and FactCG variants that additionally capture native class logits and argmax labels. Scores must match the frozen runs bit-for-bit. |
@@ -364,23 +366,24 @@ the same context budget, and the protocol says so.
 | `cascade_primary_assets.py` | 303 | Materialises the UniSumEval and RAGTruth annotations, builds scoring inputs and features, and audits reference overlap. |
 | `global_gamma_calibration.py` | 316 | RAGTruth span parsing and response segmentation, and the CRC calibration of the global gamma. |
 | `research_freeze.py` | 178 | The freeze validator: dataset ledger, frozen method, and evidence-file digests. |
-| `tenfold_v1.py` | 131 | The 8/1/1 rotation contract: eight folds fit the heads, one fits the Platt calibrators *and* selects β, one is evaluated once with everything frozen. Rotating ten times gives every summary exactly one test-fold prediction. |
-| `pool_gate_sweep_v1.py` | 433 | Earlier-round pool × gate sweep: does the learned router survive a change of action pool? Sweeps β over a grid and reports the whole curve rather than selecting on held-out labels. |
-| `pool_gate_sweep_v2.py` | 149 | Fixes v1's matched-random flaw: v1 drew the budget-matched random policy once per configuration, and a single draw carries sd ≈ 0.02–0.03 AUROC, the same order as the effect. v2 uses an independent control bank. |
-| `summary_router_compact16_targetmix_v1.py` | 870 | Earlier-round target-mix router: pairwise and reward bundles, nested fits, price calibration, reselection. |
-| `summary_router_compact16_targetmix_lodo_v1.py` | 1293 | The leave-one-dataset-out variant of the above, with its own baselines, paired bootstrap, and Pareto frontier. |
+| `tenfold.py` | 131 | The 8/1/1 rotation contract: eight folds fit the heads, one fits the Platt calibrators *and* selects β, one is evaluated once with everything frozen. Rotating ten times gives every summary exactly one test-fold prediction. |
+| `pool_gate_sweep.py` | 433 | Earlier-round pool × gate sweep: does the learned router survive a change of action pool? Sweeps β over a grid and reports the whole curve rather than selecting on held-out labels. |
+| `pool_gate_sweep_repeated.py` | 149 | Fixes v1's matched-random flaw: v1 drew the budget-matched random policy once per configuration, and a single draw carries sd ≈ 0.02–0.03 AUROC, the same order as the effect. v2 uses an independent control bank. |
+| `summary_router_compact16_targetmix.py` | 870 | Earlier-round target-mix router: pairwise and reward bundles, nested fits, price calibration, reselection. |
+| `summary_router_compact16_targetmix_lodo.py` | 1293 | The leave-one-dataset-out variant of the above, with its own baselines, paired bootstrap, and Pareto frontier. |
 | `scripts/alignscore_persistent_worker.py` | 77 | Keeps AlignScore resident across calls instead of paying its load time per row. |
 
 ### The shared layer
 
-`code/shared/` — imported by every later stage. `08_routing_code/` carries byte-identical copies
-under the module names the frozen pipeline resolves.
+`code/shared/` — imported by every later stage. `08_routing_code/` carries copies with the
+same code, so that the frozen pipeline finds them next to its scripts; `config.py` differs only in
+its relative path to the code root.
 
 | File | Lines | What it does |
 |---|---:|---|
 | `core.py` | 508 | **The one place each step happens.** `fold_costs` and `verifier_cost` (training-only cost estimates), `pooled_folds` / `dataset_folds` and their rotations, `platt` / `apply_platt` / `isotonic` (both calibration stages), `targets` (every supervision target the ablation compares), `make_regressor` / `make_classifier` / `fit_heads`, `choose_beta`, `route`, `make_frame`, `ece` / `risk_coverage` / `metrics`, `conformal_tau` and `group_conformal_tau`, and the three bootstraps — `paired_bootstrap`, `paired_cluster_bootstrap`, `cluster_bootstrap_auroc`. Two details worth knowing: `make_classifier` refuses an unsupported learner name instead of silently substituting a forest, and `make_frame` takes `charge_features`, which must be `False` for any arm that does not compute the cheap features — folding the router's 8.6 ms into a fixed verifier's cost would flatter the router. |
 | `config.py` | 116 | The single source of truth for the locked configuration, and the record of why centralising it was necessary. |
-| `08_routing_code/v3core.py` | 203 | The data boundary above, in code: `load(with_test_labels)` gates the confirmatory read, `stratified_group_split` and `folds_stratified` are group-disjoint and stratified by corpus and majority label, `rotations` is the 8/1/1 contract, and `route` / `choose_beta` are the routing implementation every stage shares. |
+| `08_routing_code/protocol_core.py` | 203 | The data boundary above, in code: `load(with_test_labels)` gates the confirmatory read, `stratified_group_split` and `folds_stratified` are group-disjoint and stratified by corpus and majority label, `rotations` is the 8/1/1 contract, and `route` / `choose_beta` are the routing implementation every stage shares. |
 
 ### Stage 3 — routing
 
@@ -390,13 +393,13 @@ file actually does, stage by stage, with the gates each one enforces.
 
 | File | Lines | What it produces |
 |---|---:|---|
-| `part1c_main_full_v1.py` | 886 | **The main tables.** Asserts the inherited contract field by field, selects hyperparameters on TRAIN from sixteen randomly initialised candidates by minimum validation head loss, runs both protocols across ten seeds, charges end-to-end latency (`_pre_call_feature_ms` + `_verifier_ms` + heads + routing + both calibration stages), applies four threshold rules, and writes the gates and provenance. |
-| `part2_ablation_v1.py` | 478 | Core ablations, both protocols. Each arm changes exactly one thing — feature subset, target, learner, pool — and `OURS` here must reproduce `part1c` exactly. That equality is the gate. |
-| `part3_extended_v1.py` | 772 | Extended ablations: per-corpus training, feature and pool subset lattices, Shapley attribution, best-k, and the data-size and forest-size convergence curves. The lattices contain the reference twice, and both copies must reproduce `part1c` bit for bit. |
-| `part3_percorpus_selected_v1.py` | 166 | The deployable per-corpus competitor. The per-corpus table's "best fixed verifier" is an oracle — it takes the maximum *test* AUROC over fifteen candidates, which no deployable system knows in advance. This adds the honest version: pick one fixed verifier by **validation** AUROC on the same split the router used. It beats within-corpus routing on all four corpora, and the paper reports that. |
-| `part4_cascade_v1.py` | 560 | The competitors the ablation left open: confidence, disagreement and learned-deferral cascades; second calls chosen by confidence, raw margin, or discounted margin; and alternative learners. Runs in its own directory and writes nowhere the other parts write. |
-| `pool_rescreen_v1.py` | 233 | Pool provenance. The pool was screened in an earlier round on a matrix sharing 54.4% of Protocol B's test groups. This re-screens all 455 three-verifier subsets on TRAIN alone and reports where the frozen pool ranks. It is an audit; it does not feed back. |
-| `run_part1c_full_v1.sh` · `run_part2_ablation_v1.sh` · `run_part3_v1.sh` | 49 · 41 · 49 | Stage launchers. `run_part3_v1.sh` demands an explicit `phase1`/`phase2`; there is no default. |
+| `part1c_main_full.py` | 886 | **The main tables.** Asserts the inherited contract field by field, selects hyperparameters on TRAIN from sixteen randomly initialised candidates by minimum validation head loss, runs both protocols across ten seeds, charges end-to-end latency (`_pre_call_feature_ms` + `_verifier_ms` + heads + routing + both calibration stages), applies four threshold rules, and writes the gates and provenance. |
+| `part2_ablation.py` | 478 | Core ablations, both protocols. Each arm changes exactly one thing — feature subset, target, learner, pool — and `OURS` here must reproduce `part1c` exactly. That equality is the gate. |
+| `part3_extended.py` | 772 | Extended ablations: per-corpus training, feature and pool subset lattices, Shapley attribution, best-k, and the data-size and forest-size convergence curves. The lattices contain the reference twice, and both copies must reproduce `part1c` bit for bit. |
+| `part3_percorpus_selected.py` | 166 | The deployable per-corpus competitor. The per-corpus table's "best fixed verifier" is an oracle — it takes the maximum *test* AUROC over fifteen candidates, which no deployable system knows in advance. This adds the honest version: pick one fixed verifier by **validation** AUROC on the same split the router used. It beats within-corpus routing on all four corpora, and the paper reports that. |
+| `part4_cascade.py` | 560 | The competitors the ablation left open: confidence, disagreement and learned-deferral cascades; second calls chosen by confidence, raw margin, or discounted margin; and alternative learners. Runs in its own directory and writes nowhere the other parts write. |
+| `pool_rescreen.py` | 233 | Pool provenance. The pool was screened in an earlier round on a matrix sharing 54.4% of Protocol B's test groups. This re-screens all 455 three-verifier subsets on TRAIN alone and reports where the frozen pool ranks. It is an audit; it does not feed back. |
+| `run_part1c_full.sh` · `run_part2_ablation.sh` · `run_part3.sh` | 49 · 41 · 49 | Stage launchers. `run_part3.sh` demands an explicit `phase1`/`phase2`; there is no default. |
 | `chain_part4.sh` | 63 | Waits for Part 3 phase 2's completion marker under `$AFR_ROOT/experiments/runs`, then starts Part 4. |
 
 ### Stage 4 — live re-run and the controls

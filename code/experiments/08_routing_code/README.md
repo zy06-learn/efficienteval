@@ -11,15 +11,15 @@ another.
 
 ```
   config.py      what is locked, and why locking it was necessary
-  v3core.py      the data boundary, and one implementation of routing
+  protocol_core.py  the data boundary, and one implementation of routing
   core.py        one implementation of every other step
         │
-        ├── part1c_main_full_v1.py         the main tables            ─┐
-        ├── part2_ablation_v1.py           25 one-thing-changed arms   │  each asserts the
-        ├── part3_extended_v1.py           per-corpus, lattice, curves │  frozen contract,
-        ├── part3_percorpus_selected_v1.py the deployable competitor   │  each must reproduce
-        ├── part4_cascade_v1.py            13 competitor policies      │  part1c's OURS
-        └── pool_rescreen_v1.py            pool provenance audit      ─┘
+        ├── part1c_main_full.py         the main tables            ─┐
+        ├── part2_ablation.py           25 one-thing-changed arms   │  each asserts the
+        ├── part3_extended.py           per-corpus, lattice, curves │  frozen contract,
+        ├── part3_percorpus_selected.py the deployable competitor   │  each must reproduce
+        ├── part4_cascade.py            13 competitor policies      │  part1c's OURS
+        └── pool_rescreen.py            pool provenance audit      ─┘
 ```
 
 ---
@@ -38,7 +38,7 @@ back to a different random forest than the paper claimed, and two of those also 
 that had already been shown broken. Centralising removes the possibility instead of relying on
 reviewer attention.
 
-### `v3core.py` — 203 lines
+### `protocol_core.py` — 203 lines
 
 **Read this first if you read only one file.** Its docstring states the data boundary the whole
 study rests on, and the module enforces it rather than leaving it to convention:
@@ -79,7 +79,7 @@ script's output and only surfaces when two tables disagree.
 | Thresholds | `conformal_tau`, `group_conformal_tau` | The group version calibrates on one worst-case unsupported score per source group, so the calibration unit is the independent document rather than a correlated summary row. |
 | Intervals | `paired_bootstrap`, `paired_cluster_bootstrap`, `cluster_bootstrap_auroc` | The cluster versions resample `content_doc_key`. Summaries of one source document are not independent, and resampling rows would treat them as if they were, understating the variance. |
 
-### `../../verifier_wrappers/tenfold_v1.py` — 131 lines
+### `../../verifier_wrappers/tenfold.py` — 131 lines
 
 Not in this directory, but `core.py` imports it and it is worth reading here. The 8/1/1
 rotation contract as a standalone module: eight folds fit the heads, one fold fits the Platt
@@ -97,7 +97,7 @@ it is given; only its parameter name is left over.
 
 ## The experiments
 
-### `part1c_main_full_v1.py` — 886 lines — the main tables
+### `part1c_main_full.py` — 886 lines — the main tables
 
 Five stages, run in order by the launcher: `preflight | hpselect | protoB | protoA | report`.
 
@@ -153,7 +153,7 @@ the regret target, head fitting, routing, β selection, isotonic — have not mo
 **`report` (129 lines)** writes the publication tables, per-corpus breakdowns, risk–coverage
 curves, the β evidence, and the provenance block (`_sha256` over the code, `_git` state).
 
-### `part2_ablation_v1.py` — 478 lines — 25 arms, one thing changed each
+### `part2_ablation.py` — 478 lines — 25 arms, one thing changed each
 
 Everything is inherited from part1c and asserted, and **`OURS` here must reproduce part1c
 exactly — that equality is the gate.** `arm_list()` builds the arms; the published family is 25
@@ -181,7 +181,7 @@ Two accounting rules the docstring states and the code enforces: arms using fewe
 **still pay the full extraction cost**, because the extractors are not per-feature; arms that
 call no verifier pay no verifier cost.
 
-### `part3_extended_v1.py` — 772 lines — per-corpus, lattice, convergence
+### `part3_extended.py` — 772 lines — per-corpus, lattice, convergence
 
 Ten stages in two phases, because Protocol A is expensive:
 
@@ -214,7 +214,7 @@ lattice stores aggregates only, and paired intervals are reported for the small 
 features-predict-the-label control; `_fit_heads_models` mirrors `core.fit_heads` but also
 returns the fitted forests, which the Shapley pass needs.
 
-### `part3_percorpus_selected_v1.py` — 166 lines — the deployable competitor
+### `part3_percorpus_selected.py` — 166 lines — the deployable competitor
 
 The per-corpus table reports, for each corpus, the best fixed verifier found by taking the
 **maximum test AUROC** over fifteen candidates. That is an oracle: no deployable system knows in
@@ -227,7 +227,7 @@ candidates are restricted to the three pool actions — and evaluates that choic
 within-corpus routing on all four corpora, by `0.05965 / 0.01172 / 0.01532 / 0.02624`, with
 highly consistent selection across the ten seeds. The paper reports that result.
 
-### `part4_cascade_v1.py` — 560 lines — 13 competitor policies
+### `part4_cascade.py` — 560 lines — 13 competitor policies
 
 The comparisons the ablation left open, in three families. From the docstring: the obvious
 question about a router that chooses before paying is why not start with the cheapest verifier
@@ -257,7 +257,7 @@ microseconds between runs.
 Part 4 runs in its own directory and writes nowhere Parts 2 or 3 write; the only thing it reads
 from elsewhere is the frozen reference contract.
 
-### `pool_rescreen_v1.py` — 233 lines — pool provenance
+### `pool_rescreen.py` — 233 lines — pool provenance
 
 The one disclosed exception to the TRAIN-only boundary. The pool in use was selected in an
 earlier round on a 6,850-row matrix that shares **54.4%** of Protocol B's test document groups.
@@ -275,9 +275,9 @@ does not feed back into the frozen configuration, and the paper says so.
 
 | Script | Usage |
 |---|---|
-| `run_part1c_full_v1.sh` | `run_part1c_full_v1.sh <run_dir> [smoke]` |
-| `run_part2_ablation_v1.sh` | `run_part2_ablation_v1.sh <run_dir> [smoke]` |
-| `run_part3_v1.sh` | `run_part3_v1.sh <run_dir> <phase1\|phase2> [smoke]` — the phase is mandatory, there is no default |
+| `run_part1c_full.sh` | `run_part1c_full.sh <run_dir> [smoke]` |
+| `run_part2_ablation.sh` | `run_part2_ablation.sh <run_dir> [smoke]` |
+| `run_part3.sh` | `run_part3.sh <run_dir> <phase1\|phase2> [smoke]` — the phase is mandatory, there is no default |
 | `chain_part4.sh` | Waits for Part 3 phase 2's completion marker under `$AFR_ROOT/experiments/runs`, then starts Part 4 in its own directory |
 
 All four are reachable through [`../../../reproduce.sh`](../../../reproduce.sh), which sets
@@ -295,9 +295,9 @@ before committing hours to it.
 [`../../verifier_wrappers/`](../../verifier_wrappers/):
 
 ```python
-from verifier_wrappers import tenfold_v1 as tenfold                    # folds, Platt, beta grid
-from verifier_wrappers import pool_gate_sweep_v1 as v1                 # pool_costs
-from verifier_wrappers import summary_router_compact16_direct_v1 as base
+from verifier_wrappers import tenfold as tenfold                    # folds, Platt, beta grid
+from verifier_wrappers import pool_gate_sweep as v1                 # pool_costs
+from verifier_wrappers import summary_router_compact16_direct as base
 ```
 
 Byte-identical copies of all three used to sit in this directory too, kept on the belief that

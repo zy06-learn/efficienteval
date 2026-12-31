@@ -12,8 +12,8 @@ from sklearn.metrics import roc_auc_score
 _AFR_DEFAULT = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 R = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/cross_stage_contract/"
-         "part1c_main_full_v1/10_row_level")
-OUT = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/sig_main_v1")
+         "part1c_main_full/10_row_level")
+OUT = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/sig_main")
 OUT.mkdir(parents=True, exist_ok=True)
 B, RNG = 2000, np.random.default_rng(20260821)
 

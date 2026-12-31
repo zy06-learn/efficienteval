@@ -8,7 +8,7 @@ that exist in the author's working tree but are not part of this release.
 `00_inputs/` is where to start: it carries the frozen features and verifier scores with all
 source and summary text removed, and every table below is computed from it. Directory names
 follow the order the stages run in; `08_routing_code/` and `09_live_and_controls/code/` hold
-the code, everything numbered `01_` to `05_` holds evidence. `notes_v4.tex` is an archived
+the code, everything numbered `01_` to `05_` holds evidence. `archived_notes.tex` is an archived
 paper draft from 2026-08-17, kept for the record: its numbers were read from these archives,
 but its paths refer to the working tree and are not updated.
 
@@ -58,11 +58,11 @@ the operating point is not dominated. Universal superiority is not claimed.
 
 ## What each directory is for
 
-### `10_revision_experiments/` and `11_rebuttal_x1/`
+### `10_revision_experiments/` and `11_label_budget/`
 
 Experiments added after the 2026-08-30 release. `10_` holds the revision runs behind the
 per-corpus, transfer, mixture, pool-sensitivity, ADR-v1 and significance tables, with the scripts
-as they ran (only the home directory in their paths is replaced); `11_` answers a reviewer question about how much target-corpus data the
+as they ran (only names in their paths are replaced); `11_` answers how much target-corpus data the
 router needs before it beats a fixed verifier selected with the same data, and runs from this
 layout. Each has its own `README.md`.
 
@@ -173,15 +173,15 @@ inherited contract does not match field by field.
 Each experiment is a launcher plus a run directory. From `experiments/`:
 
 ```bash
-bash 08_routing_code/run_part1c_full_v1.sh $PWD/runs/rerun_main 0
+bash 08_routing_code/run_part1c_full.sh $PWD/runs/rerun_main 0
 ```
 
 ```bash
-bash 08_routing_code/run_part2_ablation_v1.sh $PWD/runs/rerun_ablation 0
+bash 08_routing_code/run_part2_ablation.sh $PWD/runs/rerun_ablation 0
 ```
 
 ```bash
-bash 08_routing_code/run_part3_v1.sh $PWD/runs/rerun_extended phase1 0
+bash 08_routing_code/run_part3.sh $PWD/runs/rerun_extended phase1 0
 ```
 
 Stages are checkpointed with `.done` markers, so an interrupted run resumes at the stage it
@@ -206,7 +206,7 @@ Every script resolves its paths from environment variables, falling back to the 
 
 | variable | what it points at | default |
 |---|---|---|
-| `AFR_ROOT` | repository root | `/home/user/projects/adaptive-faithfulness-router-v2` |
+| `AFR_ROOT` | repository code root | `code/`, derived from the location of each file |
 | `AFR_PYTHON` | interpreter used by the shell launchers | the venv on the original machine |
 | `HF_HUB` | Hugging Face snapshot cache | `~/.cache/huggingface/hub` |
 | `ALIGNSCORE_PYTHON` | AlignScore's separate environment | the venv on the original machine |

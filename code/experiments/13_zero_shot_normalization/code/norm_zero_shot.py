@@ -21,9 +21,9 @@ ROOT = Path(os.environ.get('AFR_ROOT', HERE.parent.parent))
 OUT = Path(os.environ.get('V3_RUN_DIR', HERE / 'runs')).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ['V3_RUN_DIR'] = str(OUT)
-sys.path.insert(0, str(ROOT / 'experiments' / '11_rebuttal_x1' / 'code'))
-import x1_mixed_at_k as X            # published router path; also puts core and v3core on the path
-import core, v3core as V
+sys.path.insert(0, str(ROOT / 'experiments' / '11_label_budget' / 'code'))
+import x1_mixed_at_k as X            # published router path; also puts core and protocol_core on the path
+import core, protocol_core as V
 ARMS = ['none', 'zscore', 'quantile']
 TR = {t: c for c, (t, _) in X.PAIRS.items()}
 TE = {e: c for c, (_, e) in X.PAIRS.items()}

@@ -11,11 +11,11 @@ from pathlib import Path
 # location rather than hard-coded, so a fresh clone runs without any environment set up.
 _AFR_DEFAULT = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
-O = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/rerun_check_v1")
+O = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments/runs/rerun_check")
 sys.path.insert(0, os.environ.get("AFR_ROOT", _AFR_DEFAULT))
 sys.path.insert(0, os.environ.get("AFR_ROOT", _AFR_DEFAULT) + "/experiments")
 os.environ["V3_RUN_DIR"] = str(O)
-import v3core as V
+import protocol_core as V
 POOL = ["factcc", "lettuce_v2", "granite_guardian_3_1_2b"]
 sel = np.load(O / "live_sel.npy")
 z   = np.load(O / "live_scores.npz"); raw = z["raw"]

@@ -21,15 +21,15 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-import v3core as V
+import protocol_core as V
 import core
-import part3_extended_v1 as P
-import part3_percorpus_selected_v1 as S
+import part3_extended as P
+import part3_percorpus_selected as S
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()
-BASE = HERE / 'runs/p6_table7_20260917'
-OLD = HERE / 'artifacts/part3_extended_v1/01_tables'
+BASE = HERE / 'runs/p6_table7'
+OLD = HERE / 'artifacts/part3_extended/01_tables'
 METRICS = ['auroc', 'auprc_unsup', 'bacc', 'f1_unsup', 'ms']
 
 

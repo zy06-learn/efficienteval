@@ -24,7 +24,7 @@ _AFR_DEFAULT = os.path.normpath(
 ROOT = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT))
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "ingest_and_scoring"))
-from verifier_wrappers.unified_summary_verifiers_v1 import build_scorer, score_frame, API_VERIFIERS
+from verifier_wrappers.unified_summary_verifiers import build_scorer, score_frame, API_VERIFIERS
 
 V2 = ROOT / "ingest_and_scoring"
 OUT = V2 / "results" / "p1_scoring"
@@ -80,7 +80,7 @@ for verifier in wanted:
         # aborting the run. This matches how context-overflow rows are already handled, and the
         # router supports unavailable actions natively. Aborting instead would let one unparseable
         # row remove an entire verifier from the study.
-        from verifier_wrappers.unified_summary_verifiers_v1 import unavailable_output as _unavail
+        from verifier_wrappers.unified_summary_verifiers import unavailable_output as _unavail
         _orig_sb = scorer.score_batch
         _pf = {"n": 0}
 

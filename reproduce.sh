@@ -17,7 +17,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The zip download turns this symlink into a text file; put the link back.
-CONTRACT_LINK="$REPO/code/experiments/cross_stage_contract/part1c_main_full_v1"
+CONTRACT_LINK="$REPO/code/experiments/cross_stage_contract/part1c_main_full"
 if [ -f "$CONTRACT_LINK" ]; then ln -sfn ../01_main_experiment "$CONTRACT_LINK"; fi
 export AFR_ROOT="$REPO/code"
 export AFR_INPUTS="$AFR_ROOT/experiments/00_inputs"
@@ -37,18 +37,18 @@ case "$1" in
     exec "$AFR_PYTHON" -m pytest "$REPO/tests/test_reproduction.py" -v -s
     ;;
   main)
-    exec bash "$SCRIPTS/run_part1c_full_v1.sh" "$RUNS/part1c_main_full_v1" "${2:-0}"
+    exec bash "$SCRIPTS/run_part1c_full.sh" "$RUNS/part1c_main_full" "${2:-0}"
     ;;
   ablation)
-    exec bash "$SCRIPTS/run_part2_ablation_v1.sh" "$RUNS/part2_ablation_v1" "${2:-0}"
+    exec bash "$SCRIPTS/run_part2_ablation.sh" "$RUNS/part2_ablation" "${2:-0}"
     ;;
   extended)
-    # run_part3_v1.sh takes <run_dir> <phase1|phase2> [smoke]; there is no default phase.
+    # run_part3.sh takes <run_dir> <phase1|phase2> [smoke]; there is no default phase.
     case "${2:-}" in
       phase1|phase2) ;;
       *) echo "usage: bash reproduce.sh extended <phase1|phase2> [smoke]" >&2; exit 1 ;;
     esac
-    exec bash "$SCRIPTS/run_part3_v1.sh" "$RUNS/part3_extended_v1" "$2" "${3:-0}"
+    exec bash "$SCRIPTS/run_part3.sh" "$RUNS/part3_extended" "$2" "${3:-0}"
     ;;
   cascade)
     exec bash "$SCRIPTS/chain_part4.sh"

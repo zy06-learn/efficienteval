@@ -18,7 +18,7 @@ this release depends on is shipped, so stage 3 runs on its own.
 
 ## Stage 1: ingest
 
-`code/ingest_and_scoring/ingest/build_splits_v2.py`
+`code/ingest_and_scoring/ingest/build_splits.py`
 
 Unifies four summary-factuality datasets into one summary-level binary classification task.
 The grouping unit is `content_doc_key`, derived from the normalised source-document content,
@@ -41,7 +41,7 @@ Needs the four corpora. They are not redistributed here.
 `code/verifier_wrappers/` (the scorers themselves)
 
 Every verifier is run once per row under its own declared protocol, recorded in
-`PROTOCOLS` in `code/verifier_wrappers/unified_summary_verifiers_v1.py`. The protocol string fixes the
+`PROTOCOLS` in `code/verifier_wrappers/unified_summary_verifiers.py`. The protocol string fixes the
 source-window size, the overlap, the aggregation rule, and whether the official prompt
 prefix is applied. It is part of the measurement: two verifiers with different window caps
 are not measured under the same context budget, and the string says so.
@@ -74,7 +74,7 @@ grid and its tolerance, the seeds — in one place. Its docstring records why: i
 four scripts called `fit_heads()` without `hp=` and silently fell back to a different forest
 than the paper claimed.
 
-`v3core.py` states and enforces the data boundary. `load(with_test_labels)` is the gate on the
+`protocol_core.py` states and enforces the data boundary. `load(with_test_labels)` is the gate on the
 confirmatory read; `stratified_group_split` and `folds_stratified` are group-disjoint on
 `content_doc_key` and stratified by corpus and majority label; `rotations` is the 8/1/1
 contract; `route` and `choose_beta` are the routing implementation every stage shares.
@@ -90,12 +90,12 @@ keeps the latency comparison honest.
 
 | Script | Stages | Produces |
 |---|---|---|
-| `part1c_main_full_v1.py` | `preflight`, `hpselect`, `protoB`, `protoA`, `report` | The main tables. Refuses to run on a drifted contract, selects hyperparameters on TRAIN only by minimum validation head loss, runs both protocols over ten seeds, charges end-to-end latency, applies four threshold rules, stores row-level probabilities. |
-| `part2_ablation_v1.py` | `protoB`, `protoA`, `report` | 25 arms, each changing exactly one thing: β, either calibration stage, the routing signal, a verifier, a feature, the target. |
-| `part3_extended_v1.py` | ten, in two phases | Per-corpus training, the 64-subset feature lattice with exact Shapley, data-size and forest-size convergence curves, and six pre-declared arms with row-level output. |
-| `part3_percorpus_selected_v1.py` | one | The deployable per-corpus competitor: pick one fixed verifier by *validation* AUROC rather than by the oracle maximum over test AUROC. |
-| `part4_cascade_v1.py` | `protoB`, `protoA`, `report` | 13 competitor policies — three cascades, three second-call rules, seven alternative learners — under a 1.5x latency ceiling. |
-| `pool_rescreen_v1.py` | one | Pool provenance: re-screens all three-verifier pools on TRAIN alone, as an audit that does not feed back. |
+| `part1c_main_full.py` | `preflight`, `hpselect`, `protoB`, `protoA`, `report` | The main tables. Refuses to run on a drifted contract, selects hyperparameters on TRAIN only by minimum validation head loss, runs both protocols over ten seeds, charges end-to-end latency, applies four threshold rules, stores row-level probabilities. |
+| `part2_ablation.py` | `protoB`, `protoA`, `report` | 25 arms, each changing exactly one thing: β, either calibration stage, the routing signal, a verifier, a feature, the target. |
+| `part3_extended.py` | ten, in two phases | Per-corpus training, the 64-subset feature lattice with exact Shapley, data-size and forest-size convergence curves, and six pre-declared arms with row-level output. |
+| `part3_percorpus_selected.py` | one | The deployable per-corpus competitor: pick one fixed verifier by *validation* AUROC rather than by the oracle maximum over test AUROC. |
+| `part4_cascade.py` | `protoB`, `protoA`, `report` | 13 competitor policies — three cascades, three second-call rules, seven alternative learners — under a 1.5x latency ceiling. |
+| `pool_rescreen.py` | one | Pool provenance: re-screens all three-verifier pools on TRAIN alone, as an audit that does not feed back. |
 
 ### What they all share
 

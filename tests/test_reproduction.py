@@ -84,7 +84,7 @@ def test_reference_arm() -> None:
 
     import _contract
     import core
-    import v3core as V
+    import protocol_core as V
 
     contract = _contract.load()
     pool = list(contract["pool"])
@@ -129,7 +129,7 @@ def test_reference_arm() -> None:
 def test_bundle_carries_every_column_the_pipeline_needs() -> None:
     """The trimmed input bundle must satisfy the stage-3 preflight contract.
 
-    Kept in step with `preflight()` in 08_routing_code/part1c_main_full_v1.py: the six frozen
+    Kept in step with `preflight()` in 08_routing_code/part1c_main_full.py: the six frozen
     features, the four latency columns, the identity that base feature latency is query plus
     document setup, and per-action availability with a finite latency wherever an action is
     available. The first release shipped without three of the latency columns and every stage-3
@@ -143,7 +143,7 @@ def test_bundle_carries_every_column_the_pipeline_needs() -> None:
     inputs = EXPERIMENTS / "00_inputs"
     contract = json.loads(
         (EXPERIMENTS / "01_main_experiment" / "00_contract"
-         / "INHERITED_FROZEN_v3.json").read_text())
+         / "INHERITED_FROZEN.json").read_text())
     features = list(contract["features"])
     pool = list(contract["pool"])
     latency = ["feature_latency_ms", "feature_query_latency_ms",
@@ -229,16 +229,16 @@ def test_reproduce_sh_matches_the_launchers() -> None:
     whose outputs the paper reports.
     """
     reproduce = (REPO / "reproduce.sh").read_text()
-    part3 = (EXPERIMENTS / "08_routing_code" / "run_part3_v1.sh").read_text()
+    part3 = (EXPERIMENTS / "08_routing_code" / "run_part3.sh").read_text()
     chain4 = (EXPERIMENTS / "08_routing_code" / "chain_part4.sh").read_text()
 
     # 1. Part 3 demands a phase, so reproduce.sh must require one too.
-    assert 'PHASE="${2:?' in part3, "run_part3_v1.sh no longer demands a phase; revisit this test"
+    assert 'PHASE="${2:?' in part3, "run_part3.sh no longer demands a phase; revisit this test"
     assert "phase1|phase2" in reproduce, (
-        "reproduce.sh does not validate the phase argument run_part3_v1.sh requires")
+        "reproduce.sh does not validate the phase argument run_part3.sh requires")
 
     # 2. cascade waits on Part 3's marker under AFR_ROOT/experiments/runs, so runs must go there.
-    assert "BASE=${AFR_ROOT" in chain4 and "$BASE/runs/part3_extended_v1" in chain4
+    assert "BASE=${AFR_ROOT" in chain4 and "$BASE/runs/part3_extended" in chain4
     assert 'RUNS="$AFR_ROOT/experiments/runs"' in reproduce, (
         "reproduce.sh writes runs where chain_part4.sh does not look for them")
 
@@ -293,7 +293,7 @@ def test_control_scripts_resolve_their_imports() -> None:
         dirs = _sys_path_dirs(script)
         missing = [str(d) for d in dirs if not d.is_dir()]
         assert not missing, f"{script.name} inserts missing {missing}"
-        for module in ("core.py", "v3core.py"):
+        for module in ("core.py", "protocol_core.py"):
             assert any((d / module).is_file() for d in dirs), (
                 f"{script.name} cannot resolve {module} from the paths it inserts")
         checked += 1

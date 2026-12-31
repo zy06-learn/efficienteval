@@ -12,5 +12,5 @@ The router calls exactly one verifier per instance. The cascade arms here are th
 comparison for that choice: they are allowed more than one call, and the latency column is
 what that costs.
 
-Code: [`../08_routing_code/part4_cascade_v1.py`](../08_routing_code/part4_cascade_v1.py).
+Code: [`../08_routing_code/part4_cascade.py`](../08_routing_code/part4_cascade.py).
 Run with `bash reproduce.sh cascade`, which waits on Part 3's completion marker.

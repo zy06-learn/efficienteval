@@ -27,23 +27,23 @@ import pandas as pd
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import matthews_corrcoef, roc_auc_score
 
-ROOT = Path(os.environ.get('AFR_ROOT', '/home/user/projects/adaptive-faithfulness-router-v2'))
-for q in (ROOT, ROOT / 'paper_v2', ROOT / 'paper_v3', ROOT / 'paper_v3' / 'DELIVERABLE' / '08_scripts'):
+ROOT = Path(os.environ.get('AFR_ROOT', '/home/user/projects/efficienteval'))
+for q in (ROOT, ROOT / 'ingest_and_scoring', ROOT / 'experiments', ROOT / 'experiments' / 'DELIVERABLE' / '08_scripts'):
     sys.path.insert(0, str(q))
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('V3_RUN_DIR', str(OUT))
 
-import v3core as V          # noqa: E402
+import protocol_core as V          # noqa: E402
 import core                 # noqa: E402
 
-PUBLISHED = ROOT / 'paper_v3' / 'runs' / 'fewshot_v1' / 'FEWSHOT_FRAC_MS.csv'
+PUBLISHED = ROOT / 'experiments' / 'runs' / 'fewshot' / 'FEWSHOT_FRAC_MS.csv'
 POOL = list(core.ACTIONS)
 SEEDS = list(V.SEEDS)
-HPB = json.loads((ROOT / 'paper_v3' / 'artifacts' / 'part1c_main_full_v1' / '00_contract' /
+HPB = json.loads((ROOT / 'experiments' / 'artifacts' / 'part1c_main_full' / '00_contract' /
                   'HP_SELECTED.json').read_text())['hyperparameters_B']
-FEATURES = json.loads((ROOT / 'paper_v3' / 'artifacts' / 'part1c_main_full_v1' / '00_contract' /
-                       'INHERITED_FROZEN_v3.json').read_text())['features']
+FEATURES = json.loads((ROOT / 'experiments' / 'artifacts' / 'part1c_main_full' / '00_contract' /
+                       'INHERITED_FROZEN.json').read_text())['features']
 PAIRS = {'cogensumm': ('cogensumm_val', 'cogensumm_test'),
          'frank': ('frank_valid', 'frank_test'),
          'ragtruth': ('ragtruth_train', 'ragtruth_test'),
@@ -82,7 +82,7 @@ def fit_eval(fit_all, ev, seed):
     _s2, p_ev, ms_ev = V.route(ev, h_ev, c_ev, beta, POOL, cvec)
     q_ev = core.isotonic(p_val, yv, p_ev)
     # New: the same isotonic map applied in-sample to the validation split gives the scale the
-    # threshold is chosen on, exactly as part3_extended_v1._stage2 does for every other table.
+    # threshold is chosen on, exactly as part3_extended._stage2 does for every other table.
     iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds='clip').fit(p_val, yv)
     q_val = np.clip(iso.predict(p_val), 1e-6, 1 - 1e-6)
     thr = mcc_threshold(q_val, yv)

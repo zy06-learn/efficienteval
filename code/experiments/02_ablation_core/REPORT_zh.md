@@ -1,8 +1,8 @@
 # Part 2 正式消融 — 中文报告
 
-运行：`experiments/runs/part2_ablation_v1`，2026-08-17 06:21:50 → 08:17:33，**1 小时 56 分**，8 核 CPU
-归档：`experiments/cross_stage_contract/part2_ablation_v1`
-参照系统：`part1c_main_full_v1`
+运行：`experiments/runs/part2_ablation`，2026-08-17 06:21:50 → 08:17:33，**1 小时 56 分**，8 核 CPU
+归档：`experiments/cross_stage_contract/part2_ablation`
+参照系统：`part1c_main_full`
 
 ---
 
@@ -137,10 +137,10 @@ cascade / second-call 家族、learner 敏感性、特征噪声鲁棒性、样�
 
 ## 七、连带修正
 
-已改 `part1c_main_full_v1/README.md`：
+已改 `part1c_main_full/README.md`：
 
 1. 原写「Protocol A 对全部 15 个 fixed verifier 可分」——**错**。Bonferroni 下 14/15，AlignScore 变为不可区分（`[−0.00721, 0.02964]` 含 0）。已改为「AUROC 绝对第一 + AURC 第一；多重比较校正下与最强 fixed verifier 不可区分，延迟低 6.02×」。
-2. 补入池来源局限：池选自含 54.4% TEST 文档组的矩阵；`pool_rescreen_v1` 干净重筛后它**在 Pareto 前沿上**（455 池 → 12 前沿；90 合格池 → 7 前沿），是前沿上方差最低、min_share 最高的池，但单看 AUROC 排 **109/455**。分数更高的池至少贵 2.80×，更便宜的池至少让掉 0.052 AUROC。旧的「rank 1/540」已作废。
+2. 补入池来源局限：池选自含 54.4% TEST 文档组的矩阵；`pool_rescreen` 干净重筛后它**在 Pareto 前沿上**（455 池 → 12 前沿；90 合格池 → 7 前沿），是前沿上方差最低、min_share 最高的池，但单看 AUROC 排 **109/455**。分数更高的池至少贵 2.80×，更便宜的池至少让掉 0.052 AUROC。旧的「rank 1/540」已作废。
 3. 补入 Granite 双测量口径（1.5–1.7×）：统一到慢口径后对最强池成员的延迟优势从 1.24× 变 1.51×，现报的是保守端。
 4. 补入 per-corpus 诚实发现：UniSumEval 上路由比 always-Granite 更贵（278.20 vs 147.60 ms）。
 5. 补入 Protocol B 的多重比较说明：12/15 通过校正，三个原本就报为不可区分的仍然不可区分，无结论反转。

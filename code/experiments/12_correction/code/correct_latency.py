@@ -18,7 +18,7 @@ import pandas as pd
 
 EXP = Path(__file__).resolve().parents[2]
 TRAIN = pd.read_parquet(EXP / "00_inputs" / "TRAIN.parquet")
-MATRIX = pd.read_parquet(EXP.parent / "results" / "unified_summary_verifiers_v1"
+MATRIX = pd.read_parquet(EXP.parent / "results" / "unified_summary_verifiers"
                          / "ROUTER_TRAINING_MATRIX.parquet")   # it also holds the token counts
 MATRIX = MATRIX[MATRIX["episode_key"].isin(TRAIN["episode_key"])]
 # start (seconds of the day) and duration of each job, from the launch log

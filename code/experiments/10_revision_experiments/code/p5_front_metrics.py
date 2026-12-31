@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The cascade-frontier sweep of p0_cascade_v1 / p0_cascade_a_v1, re-scored on every main-table metric.
+"""The cascade-frontier sweep of p0_cascade / p0_cascade_a, re-scored on every main-table metric.
 
 The sweep is unchanged: same fitted splits, router beta grid, cascade triggers, escalation targets,
 threshold grid and latency definition (verifier calls plus both feature extractors). Added per
@@ -28,10 +28,10 @@ from sklearn.metrics import matthews_corrcoef
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import core  # noqa: E402
-import p0_cascade_v1 as CB  # noqa: E402
-from p0_cascade_v1 import Fitted, NICE, POOL, GRID  # noqa: E402
+import p0_cascade as CB  # noqa: E402
+from p0_cascade import Fitted, NICE, POOL, GRID  # noqa: E402
 
 PROTO = sys.argv[1] if __name__ == "__main__" else None  # importable for its threshold rules
 SEEDS = list(V.SEEDS)
@@ -47,7 +47,7 @@ def log(msg):
 
 
 def rule_mcc_ref(q, y):
-    """part1c_main_full_v1._rule_mcc, verbatim."""
+    """part1c_main_full._rule_mcc, verbatim."""
     grid = np.unique(np.quantile(np.asarray(q, float), np.linspace(0.02, 0.98, 97)))
     return float(max(grid, key=lambda t: matthews_corrcoef(y, (np.asarray(q) >= t).astype(int))))
 
@@ -134,8 +134,8 @@ def build_blocks():
 
 
 def main():
-    if PROTO == "A":  # as in p0_cascade_a_v1: Protocol A selected its own hyperparameters on TRAIN
-        CB.HP_B = dict(json.loads((HERE / "artifacts" / "part1c_main_full_v1" / "00_contract" /
+    if PROTO == "A":  # as in p0_cascade_a: Protocol A selected its own hyperparameters on TRAIN
+        CB.HP_B = dict(json.loads((HERE / "artifacts" / "part1c_main_full" / "00_contract" /
                                    "HP_SELECTED.json").read_text())["hyperparameters_A"])
     y, blocks = build_blocks()
     n, S = len(y), len(SEEDS)

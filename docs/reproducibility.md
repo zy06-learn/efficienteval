@@ -108,14 +108,14 @@ the model weights and a vLLM server.
 export AFR_ROOT="$PWD/code" AFR_PYTHON="$(command -v python)"
 pip install -r requirements-verifiers.txt
 
-python code/ingest_and_scoring/ingest/build_splits_v2.py     # stage 1
+python code/ingest_and_scoring/ingest/build_splits.py     # stage 1
 bash   code/ingest_and_scoring/p1_score_local.sh             # stage 2a, nine local verifiers
 bash   code/ingest_and_scoring/p1_api.sh                     # stage 2b, six served verifiers
 ```
 
 `p1_api.sh` brings up one vLLM server at a time and takes down each before the next.
 `HF_HUB` must point at a hub cache that already holds the pinned snapshots; the revisions
-are recorded in `MODEL_REVISIONS` in `code/verifier_wrappers/unified_summary_verifiers_v1.py`.
+are recorded in `MODEL_REVISIONS` in `code/verifier_wrappers/unified_summary_verifiers.py`.
 
 ## Environment
 
@@ -160,7 +160,7 @@ sees movement should know it is expected.
 - `experiments/` is stage 3 and stage 4, plus all published evidence.
 
 In the working tree these directories were named for the round in which each was frozen
-(`paper_v1`, `paper_v2`, `paper_v3`, `afr_v2`, `DELIVERABLE`). Those names carried no meaning
+(listed in `code/README.md`). Those names carried no meaning
 outside the project, so they were renamed for the release and every path reference was
 updated with them. Two consequences are visible in the tree and are intentional:
 
@@ -168,7 +168,7 @@ updated with them. Two consequences are visible in the tree and are intentional:
   paths, because they record what was executed on the author's machine. Rewriting them would
   make them claim a layout that never existed at run time.
 - Every code file appears exactly once. Three modules
-  (`summary_router_compact16_direct_v1.py`, `pool_gate_sweep_v1.py`, `tenfold_v1.py`) used to
+  (`summary_router_compact16_direct.py`, `pool_gate_sweep.py`, `tenfold.py`) used to
   appear twice, in `verifier_wrappers/` and again in `experiments/08_routing_code/`. The second
   copy was kept on the belief that the two trees imported them under different module names.
   They did not: every import of all three resolves `from verifier_wrappers import …`, the
@@ -185,7 +185,7 @@ tolerance.
    naming a machine the reader does not have.
 2. The four stage-3 launchers point at `08_routing_code/` and default to `python3` rather than an
    absolute interpreter path.
-3. `config_v2.py` defaults its interpreter paths to `sys.executable`; `candidate_verifiers.py`
+3. `data_config.py` defaults its interpreter paths to `sys.executable`; `candidate_verifiers.py`
    reads `ALIGNSCORE_PYTHON` and `ALIGNSCORE_CHECKPOINT`; `p1_prepare.py` derives its own
    directory instead of naming one.
 4. `p1_api.sh` and `p1_score_local.sh` take `AFR_ROOT`, `AFR_PYTHON`, `HF_HUB`, `VLLM_API` and
@@ -193,8 +193,7 @@ tolerance.
    `granite_guardian_3_1_2b` entry: it is the third member of the frozen pool, but its scores
    came from an earlier round under a launcher that is not part of this release, so serving it
    was undocumented here.
-5. The stage-2 CLI entry point was renamed from `169_unified_summary_verifiers_v1_reference.py`
-   to `ingest/verifier_cli.py` and now resolves the `verifiers` package itself rather than relying
+5. The stage-2 CLI entry point is `ingest/verifier_cli.py` and now resolves the `verifiers` package itself rather than relying
    on an externally set `PYTHONPATH`.
 6. Byte-identical code snapshots were removed in favour of one canonical copy each, and all
    three manifests were regenerated to match.

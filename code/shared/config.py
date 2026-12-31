@@ -21,7 +21,7 @@ Provenance of each locked value -- what chose it and on what evidence:
                 members is individually weak (.53/.62/.75 AUROC) so every prefix looks bad.
                 No fourth member helps: 0 of 12 supersets gain more than one seed SD.
                 An earlier note here credited 'rank 1 of 1060 pools' without qualification; that
-                ranking came from results/day2_v1, a faster screen that scores this pool .7734
+                ranking came from results/day2, a faster screen that scores this pool .7734
                 against .8201 here, and its ordering does not transfer.
   features      relevance filter + correlation dedup + exhaustive k<=3 + forward addition
   learner       8-learner sweep on the final configuration; top few within noise, RF chosen
@@ -101,7 +101,7 @@ BALANCE_Q_FLOOR, BALANCE_Q_CEIL = 0.6876, 0.7931
 BALANCE_C_MIN, BALANCE_C_MAX = 42.6, 1170.2
 
 # ------------------------------------------------------------------ contamination record
-# from results/one_shot_v1/DATASET_VERIFIER_CONTAMINATION_MATRIX.csv
+# from results/one_shot/DATASET_VERIFIER_CONTAMINATION_MATRIX.csv
 CONFIRMED_TRAIN = {("hhem", "ragtruth_train"), ("factkb", "frank_train")}
 DEV_EXPOSED = {"factcg", "minicheck_ft5", "minicheck_dbta", "alignscore"}
 

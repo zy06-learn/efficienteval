@@ -35,12 +35,12 @@ from sklearn.metrics import roc_auc_score
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import part1c_main_full_v1 as P                    # noqa: E402  (reads V3_RUN_DIR)
+import part1c_main_full as P                    # noqa: E402  (reads V3_RUN_DIR)
 
 V, core = P.V, P.core
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
-ART = HERE / 'artifacts' / 'part1c_main_full_v1'
+ART = HERE / 'artifacts' / 'part1c_main_full'
 HPS = json.loads((ART / '00_contract' / 'HP_SELECTED.json').read_text())
 GRID = tuple(float(b) for b in V.BETA_GRID)
 GATE = 1e-9

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every main-table metric for the router, recomputed on the live re-execution.
 
-The live runs (runs/live_main_v1 for Protocol B, runs/live_main_a_v1 for Protocol A) stored the
+The live runs (runs/live_main for Protocol B, runs/live_main_a for Protocol A) stored the
 routing plan (plan.npz: selected action per row and seed) and the score the selected verifier
 actually returned (live_raw.npz). Their finish stage reported AUROC only. This script refits
 everything exactly as part1c and live_main do -- Platt, heads, beta, routing, isotonic, the MCC
@@ -32,12 +32,12 @@ from sklearn.metrics import matthews_corrcoef
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import core  # noqa: E402
 
-P1C = HERE / "artifacts" / "part1c_main_full_v1"
+P1C = HERE / "artifacts" / "part1c_main_full"
 HP = json.loads((P1C / "00_contract" / "HP_SELECTED.json").read_text())
-FEATURES = json.loads((P1C / "00_contract" / "INHERITED_FROZEN_v3.json").read_text())["features"]
+FEATURES = json.loads((P1C / "00_contract" / "INHERITED_FROZEN.json").read_text())["features"]
 POOL = list(core.ACTIONS)
 SEEDS = list(V.SEEDS)
 OUT = HERE / "results_p4live"
@@ -51,7 +51,7 @@ def log(msg):
 
 
 def rule_mcc(q, y):
-    """part1c_main_full_v1._rule_mcc, verbatim."""
+    """part1c_main_full._rule_mcc, verbatim."""
     grid = np.unique(np.quantile(np.asarray(q, float), np.linspace(0.02, 0.98, 97)))
     return float(max(grid, key=lambda t: matthews_corrcoef(y, (np.asarray(q) >= t).astype(int))))
 
@@ -92,7 +92,7 @@ def run_one(fit, val, ev, seed, hp, raw_ev, sel_plan):
 
 
 def aggregate(y, Q, MS, THR):
-    """part1c_main_full_v1._agg, plus a per-metric across-seed SD."""
+    """part1c_main_full._agg, plus a per-metric across-seed SD."""
     per = [core.metrics(y, Q[:, s], MS[:, s], threshold=THR[:, s]) for s in range(Q.shape[1])]
     out = {k: float(np.nanmean([r[k] for r in per])) for k in per[0]}
     for k in KEYS:
@@ -146,7 +146,7 @@ def proto_b():
     TRAIN, TEST, _all, _v = V.load(with_test_labels=True)
     ev = TEST.reset_index(drop=True)
     n, S = len(ev), len(SEEDS)
-    run = HERE / "runs" / "live_main_v1"
+    run = HERE / "runs" / "live_main"
     plan, raw = np.load(run / "plan.npz")["sel"], np.load(run / "live_raw.npz")["raw"]
     ref = np.load(P1C / "10_row_level" / "probs_B.npz", allow_pickle=False)
     if not np.array_equal(ref["episode_key"].astype(str), ev["episode_key"].astype(str).to_numpy()):
@@ -172,7 +172,7 @@ def proto_a():
     _tr, _te, ALL, _v = V.load(with_test_labels=True)
     ALL = ALL.reset_index(drop=True)
     n, S = len(ALL), len(SEEDS)
-    run = HERE / "runs" / "live_main_a_v1"
+    run = HERE / "runs" / "live_main_a"
     plan, raw = np.load(run / "plan.npz")["sel"], np.load(run / "live_raw.npz")["raw"]
     ref = np.load(P1C / "10_row_level" / "probs_A.npz", allow_pickle=False)
     ek = ALL["episode_key"].astype(str).to_numpy()

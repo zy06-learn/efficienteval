@@ -1,7 +1,7 @@
 # Part 1c 中文报告 — 超参重选 + 端到端延迟
 
-运行目录：`experiments/runs/part1c_main_full_v1`
-归档目录：`experiments/cross_stage_contract/part1c_main_full_v1`
+运行目录：`experiments/runs/part1c_main_full`
+归档目录：`experiments/cross_stage_contract/part1c_main_full`
 时间：2026-08-17 03:33:46 → 04:14:25，**40 分 39 秒**，纯 CPU
 
 本次四项要求全部落地：端到端延迟、超参按最小 loss 重选、移除 `OURS_current_pool`、旧内容审计。
@@ -24,7 +24,7 @@ max_features {sqrt,log2,0.5} × depth {6,10,12,16,24}，去重），每个候选
 
 ### 我之前的担忧不成立
 
-我上一轮提醒过：`freeze_v3.py` 当年观察到 head loss 与 routing AUROC 是**正**秩相关，所以
+我上一轮提醒过：冻结脚本 当年观察到 head loss 与 routing AUROC 是**正**秩相关，所以
 最小 loss 会挑出浅林、抹掉动作间分离度。这次实测在当前 6 特征集上：
 
 ```
@@ -180,7 +180,7 @@ AUROC 分别 0.763 / 0.571 / 0.600 / 0.688，**全部显著更差**。比 OURS �
 preflight 逐项断言并落日志：
 
 - 继承合同的 pool / features / target / learner / beta grid **逐字段匹配预期**
-- verifier 集合**恰好是 `config_v2.VERIFIERS` 的 15 个**，池成员全部在内
+- verifier 集合**恰好是 `data_config.VERIFIERS` 的 15 个**，池成员全部在内
 - shared 的默认 pool 恰好等于当前 pool（安全）；但它的 **9 特征列表和 `800/1/sqrt/10`
   默认超参不可达**，因为本文件每个调用点都显式传 features / hp / target / actions
 - 继承合同里残留的 `comparison_pool` 和 `secondary_pool`（都是 `alignscore+lettuce_v2+wecheck`）

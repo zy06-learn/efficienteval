@@ -33,8 +33,8 @@ ART = HERE / 'artifacts'
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 OLD = HERE / 'results_p0exp'
-P8 = HERE / 'runs' / 'p8_mixture_20260917'
-E01 = ART / 'part1c_main_full_v1'
+P8 = HERE / 'runs' / 'p8_mixture'
+E01 = ART / 'part1c_main_full'
 CORPORA = ('cogensumm', 'frank', 'ragtruth', 'unisumeval')
 NDRAW, NREP = 200, 50
 GATE = 1e-9
@@ -59,7 +59,7 @@ def quality(y, p, thr):
 
 
 def load(protocol):
-    d = np.load(ART / 'part1c_main_full_v1' / '10_row_level' / f'probs_{protocol}.npz',
+    d = np.load(ART / 'part1c_main_full' / '10_row_level' / f'probs_{protocol}.npz',
                 allow_pickle=True)
     y = d['y']
     fam = np.array([str(c).split('_')[0] for c in d['corpus']])

@@ -55,8 +55,8 @@ _AFR_DEFAULT = os.path.normpath(
 def load(root: Path | str | None = None) -> dict:
     root = Path(root or os.environ.get(
         "AFR_ROOT", _AFR_DEFAULT))
-    c = root / "experiments" / "cross_stage_contract" / "part1c_main_full_v1" / "00_contract"
-    frozen = json.loads((c / "INHERITED_FROZEN_v3.json").read_text())
+    c = root / "experiments" / "cross_stage_contract" / "part1c_main_full" / "00_contract"
+    frozen = json.loads((c / "INHERITED_FROZEN.json").read_text())
     hp = json.loads((c / "HP_SELECTED.json").read_text())
     bad = {k: (EXPECTED[k], frozen.get(k)) for k in EXPECTED if frozen.get(k) != EXPECTED[k]}
     if bad:

@@ -9,10 +9,10 @@ set -uo pipefail
 AFR_ROOT="${AFR_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 
 BASE=${AFR_ROOT}/experiments
-P3=$BASE/runs/part3_extended_v1
-P4=$BASE/runs/part4_cascade_v1
+P3=$BASE/runs/part3_extended
+P4=$BASE/runs/part4_cascade
 PY=${AFR_PYTHON:-python3}
-SCRIPT=$BASE/08_routing_code/part4_cascade_v1.py
+SCRIPT=$BASE/08_routing_code/part4_cascade.py
 
 mkdir -p "$P4/logs" "$P4/results" "$P4/04_provenance"
 CHAIN_LOG="$P4/logs/chain.log"

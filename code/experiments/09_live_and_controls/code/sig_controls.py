@@ -40,12 +40,12 @@ for p in (ROOT, ROOT / "ingest_and_scoring", ROOT / "experiments",
 OUT = Path(os.environ["SIG_OUT"])
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault("V3_RUN_DIR", str(OUT))
-LIVE_DIR = Path(os.environ.get("LIVE_DIR", ROOT / "experiments" / "runs" / "live_main_v1"))
+LIVE_DIR = Path(os.environ.get("LIVE_DIR", ROOT / "experiments" / "runs" / "live_main"))
 B = int(os.environ.get("SIG_B", 2000))
 SEED = int(os.environ.get("SIG_SEED", 20260821))
 
 import core  # noqa: E402
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import _contract  # noqa: E402
 
 POOL, SEEDS = list(core.ACTIONS), list(V.SEEDS)

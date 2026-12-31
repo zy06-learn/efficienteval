@@ -34,9 +34,9 @@ import config as C
 
 sys.path.insert(0, str(C.SRC_ROOT))
 sys.path.insert(0, str(C.SRC_ROOT / "scripts"))
-from verifier_wrappers import tenfold_v1 as tenfold          # noqa: E402
-from verifier_wrappers import pool_gate_sweep_v1 as v1       # noqa: E402
-from verifier_wrappers import summary_router_compact16_direct_v1 as base  # noqa: E402
+from verifier_wrappers import tenfold as tenfold          # noqa: E402
+from verifier_wrappers import pool_gate_sweep as v1       # noqa: E402
+from verifier_wrappers import summary_router_compact16_direct as base  # noqa: E402
 
 for _p in (C.RESULTS, C.STATUS, C.LOGS, C.NOT_REPORTED):
     _p.mkdir(parents=True, exist_ok=True)

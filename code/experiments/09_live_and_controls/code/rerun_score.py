@@ -20,7 +20,7 @@ _AFR_DEFAULT = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 ROOT = Path(os.environ.get("AFR_ROOT", _AFR_DEFAULT))
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "ingest_and_scoring"))
-from verifier_wrappers.unified_summary_verifiers_v1 import (build_scorer, score_frame, API_VERIFIERS,
+from verifier_wrappers.unified_summary_verifiers import (build_scorer, score_frame, API_VERIFIERS,
                                                  unavailable_output as _unavail)
 
 N        = int(os.environ.get("RERUN_N", "240"))

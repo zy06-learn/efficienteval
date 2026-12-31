@@ -24,7 +24,7 @@ from sklearn.isotonic import IsotonicRegression
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v3core as V  # noqa: E402
+import protocol_core as V  # noqa: E402
 import core  # noqa: E402
 from p5_front_metrics import rule_mcc_fast, rule_mcc_ref  # noqa: E402
 

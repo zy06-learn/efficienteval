@@ -24,10 +24,10 @@ from sklearn.metrics import matthews_corrcoef
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import v3core as _V                                # noqa: E402  (sets sys.path for core)
+import protocol_core as _V                                # noqa: E402  (sets sys.path for core)
 import core                                        # noqa: E402
-import p0_exp_v1 as PB                             # noqa: E402
-import p0_exp_a_v1 as PA                           # noqa: E402
+import p0_exp as PB                             # noqa: E402
+import p0_exp_a as PA                           # noqa: E402
 
 OUT = Path(os.environ['V3_RUN_DIR']).resolve()
 OUT.mkdir(parents=True, exist_ok=True)

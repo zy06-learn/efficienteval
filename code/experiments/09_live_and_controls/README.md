@@ -113,11 +113,11 @@ both verdicts per system, ready to paste as extra columns in the main tables.
 ```bash
 export AFR_ROOT=/path/to/this/repository
 # 1. live main result (needs a GPU; ~35 min for the local phase, ~15 min for the vLLM phase)
-LIVE_OUT=$AFR_ROOT/experiments/runs/live_main_v1 LIVE_STAGE=plan   python code/live_main.py
-LIVE_OUT=$AFR_ROOT/experiments/runs/live_main_v1 LIVE_STAGE=local  python code/live_main.py
+LIVE_OUT=$AFR_ROOT/experiments/runs/live_main LIVE_STAGE=plan   python code/live_main.py
+LIVE_OUT=$AFR_ROOT/experiments/runs/live_main LIVE_STAGE=local  python code/live_main.py
 #   start vLLM with the flags in 06_verifier_registry, then:
-LIVE_OUT=$AFR_ROOT/experiments/runs/live_main_v1 LIVE_STAGE=api    python code/live_main.py
-LIVE_OUT=$AFR_ROOT/experiments/runs/live_main_v1 LIVE_STAGE=finish python code/live_main.py
+LIVE_OUT=$AFR_ROOT/experiments/runs/live_main LIVE_STAGE=api    python code/live_main.py
+LIVE_OUT=$AFR_ROOT/experiments/runs/live_main LIVE_STAGE=finish python code/live_main.py
 # 2-4 are CPU only
 python code/dataset_control.py
 python code/fewshot.py && python code/fewshot_k0.py

@@ -20,14 +20,14 @@ hyperparameters were later reselected on TRAIN alone; the pool never was.
 
 ## Closing it
 
-`experiments/pool_rescreen_v1.py` re-runs the selection on data Protocol B's TEST never touched:
+`experiments/pool_rescreen.py` re-runs the selection on data Protocol B's TEST never touched:
 
 - all C(15,3) = 455 three-verifier pools
 - TRAIN only, `with_test_labels=False`, grouped fit/validation split, five seeds
 - the six frozen features, regret target, random forest, part1c's Protocol B hyperparameters,
   the frozen beta grid and tolerance
-- score: pre-stage-2 routed validation AUROC, the convention `fixedpool_select_v1` used
-- eligibility: the rule `freeze_v3.py` declared before consulting any screen — k = 3, not
+- score: pre-stage-2 routed validation AUROC, the convention `fixedpool_select` used
+- eligibility: the rule the freeze script declared before consulting any screen — k = 3, not
   dominated by a single verifier on TRAIN, every member receiving at least 5% of routed traffic
 - confirmation: the top twenty eligible pools plus the pool in use, re-evaluated under A-style
   TRAIN-only rotations

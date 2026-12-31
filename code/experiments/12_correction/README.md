@@ -33,7 +33,7 @@ accurate and faster than the router. HHEM is now faster than the router.
 | `03_ablation_extended/01_tables/` | `E1_PERCORPUS*.csv`, `E1b_PERCORPUS_SELECTED.csv` |
 | `09_live_and_controls/results/` | `A_SIGNIFICANCE.csv`, `B_SIGNIFICANCE.csv` |
 | `10_revision_experiments/results/` | `E16`, `E19` (`POOLSIZE_METRICS.csv`), `E21`, `E23` (`EXP2_PERCORPUS.csv`) |
-| `11_rebuttal_x1/results/` | `*_PER_SEED.csv`, `*_SUMMARY.csv` |
+| `11_label_budget/results/` | `*_PER_SEED.csv`, `*_SUMMARY.csv` |
 
 Only rows that involve the four verifiers changed. `E19` and `E21` come from rerunning
 `p10_poolsize_metrics.py` and `p8b_mixture_fix.py` on the corrected inputs. The other tables come
@@ -42,9 +42,9 @@ from `code/rebuild_tables.py`.
 ## Files that keep the earlier values
 
 These are records of earlier runs. For the four verifiers they still show the values before the
-correction, and the paper does not report those rows: `cross_stage_contract/part1_main_pooled_v1/`,
+correction, and the paper does not report those rows: `cross_stage_contract/part1_main_pooled/`,
 `10_revision_experiments/results/E08_*`, the test-side files of
-`10_revision_experiments/results/E22_*`, all logs, gates and provenance files, and `notes_v4.tex`.
+`10_revision_experiments/results/E22_*`, all logs, gates and provenance files, and `archived_notes.tex`.
 
 ## Contents
 

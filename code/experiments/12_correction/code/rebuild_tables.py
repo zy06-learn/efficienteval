@@ -30,8 +30,8 @@ import pandas as pd  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 
 import core  # noqa: E402
-import v3core as V  # noqa: E402
-import part1c_main_full_v1 as M  # noqa: E402
+import protocol_core as V  # noqa: E402
+import part1c_main_full as M  # noqa: E402
 import p7_percorpus_full as Q  # noqa: E402
 
 AFFECTED = ["hhem", "wecheck", "factcg", "minicheck_dbta"]
@@ -396,7 +396,7 @@ def x1_row(args):
 
 def x1_part(mixed):
     d, stem = (("mixed_traffic", "X1M") if mixed else ("single_corpus", "X1"))
-    name = f"11_rebuttal_x1/results/{d}/{stem}_PER_SEED.csv"
+    name = f"11_label_budget/results/{d}/{stem}_PER_SEED.csv"
     rows = [r for r in read(BEFORE / name).to_dict("records")
             if r["all_selected"] in AFFECTED or r["budget_selected"] in AFFECTED]
     with Pool(WORKERS) as pool:
