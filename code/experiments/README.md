@@ -71,6 +71,11 @@ layout. Each has its own `README.md`.
 The correction of four fixed verifiers' test-side scores and latencies: what was wrong, which files
 hold the corrected values, and the scripts that rebuild them.
 
+### `13_zero_shot_normalization/`
+
+Zero-shot transfer to a held-out corpus with the six features normalized within each corpus, which
+needs no target labels. Neither variant improves AUROC on all corpora.
+
 ### `00_inputs/`
 
 The text-free reproduction bundle, 6.3 MB. Keys, labels, the six cheap features and every

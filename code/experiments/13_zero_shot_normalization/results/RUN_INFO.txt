@@ -1,0 +1,4 @@
+2026-12-31, host gb10-host, AFR_STRICT_GATE=1, OMP_NUM_THREADS=1
+Python 3.12.3, scikit-learn 1.8.0, numpy 2.3.5, pandas 3.0.2
+cmd: norm_zero_shot.py run <corpus>, for cogensumm, frank, ragtruth, unisumeval; then norm_zero_shot.py report
+31fd8b748be8a1f1f749a04f3f4732ac8900f191afcc52ab5ff2c3aaa1c1297a  norm_zero_shot.py

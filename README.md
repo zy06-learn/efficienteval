@@ -1,14 +1,11 @@
 # EfficientEval: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation
 
-> Zeyu Wang, Guanghua Wang, Kuan Huang, and Xiao Li<br>
-> Planned submission to ACL ARR (January 2027 cycle)<br>
+> Anonymous authors, paper under review
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.41846-b31b1b.svg)](https://arxiv.org/abs/2612.41846)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![CI](https://github.com/zy06-learn/efficienteval/actions/workflows/ci.yml/badge.svg)](https://github.com/zy06-learn/efficienteval/actions/workflows/ci.yml)
 
-[arXiv](https://arxiv.org/abs/2612.41846) · [PDF](https://arxiv.org/pdf/2612.41846) · [HTML](https://arxiv.org/html/2612.41846v1) · [Quickstart](#quickstart) · [Results](#results) · [Reproduction guide](docs/reproducibility.md) · [Citation](#citation)
+[Quickstart](#quickstart) · [Results](#results) · [Reproduction guide](docs/reproducibility.md)
 
 ## Overview
 
@@ -20,10 +17,9 @@ relative quality and weighs that estimate against measured latency.
 
 ## Quickstart
 
-Verify the frozen release on CPU with Python 3.12.
+Download the repository and verify the frozen release on CPU with Python 3.12.
 
 ```bash
-git clone https://github.com/zy06-learn/efficienteval.git
 cd efficienteval
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -288,6 +284,7 @@ in the CoGenSumm test split. The test side is left intact.
         ├── 10_revision_experiments/  added during revision: per-corpus, transfer, mixtures, pool, ADR-v1, significance
         ├── 11_rebuttal_x1/         rebuttal: router vs. a fixed verifier chosen with the same target labels
         ├── 12_correction/          corrected test-side scores and latencies of four fixed verifiers
+        ├── 13_zero_shot_normalization/  zero-shot transfer with features normalized within each corpus
         └── cross_stage_contract/   the frozen configuration every stage reads
 ```
 
@@ -444,21 +441,6 @@ for what each stage-3 file does.
 
 See [`docs/reproducibility.md`](docs/reproducibility.md) for the exact commands and for what
 each stage costs.
-
-## Citation
-
-```bibtex
-@article{wang2026efficienteval,
-  title   = {{EfficientEval}: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation},
-  author  = {Wang, Zeyu and Wang, Guanghua and Huang, Kuan and Li, Xiao},
-  journal = {arXiv preprint arXiv:2612.41846},
-  year    = {2026},
-  doi     = {10.48550/arXiv.2612.41846},
-  url     = {https://arxiv.org/abs/2612.41846}
-}
-```
-
-Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
