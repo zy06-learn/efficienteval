@@ -1,29 +1,39 @@
 # EfficientEval: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.41846-b31b1b.svg)](https://arxiv.org/abs/2612.41846)
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
-[![Reproduction gate](https://img.shields.io/badge/reproduction%20gate-passing-brightgreen.svg)](docs/reproducibility.md)
-
 > Zeyu Wang, Guanghua Wang, Kuan Huang, and Xiao Li<br>
 > Planned submission to ACL ARR (January 2027 cycle)<br>
-> [arXiv](https://arxiv.org/abs/2612.41846) · [PDF](https://arxiv.org/pdf/2612.41846) · [HTML](https://arxiv.org/html/2612.41846v1) · [Reproduction guide](docs/reproducibility.md) · [Citation](#citation)
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.41846-b31b1b.svg)](https://arxiv.org/abs/2612.41846)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/zy06-learn/efficienteval/actions/workflows/ci.yml/badge.svg)](https://github.com/zy06-learn/efficienteval/actions/workflows/ci.yml)
+
+[arXiv](https://arxiv.org/abs/2612.41846) · [PDF](https://arxiv.org/pdf/2612.41846) · [HTML](https://arxiv.org/html/2612.41846v1) · [Quickstart](#quickstart) · [Results](#results) · [Reproduction guide](docs/reproducibility.md) · [Citation](#citation)
+
+## Overview
 
 EfficientEval selects one factuality verifier for each source and summary pair
 before running any verifier. It uses six text features to estimate each verifier's
 relative quality and weighs that estimate against measured latency.
 
-A summary-factuality evaluation pipeline usually fixes one verifier and pays its cost on
-every instance. The cost spread across published verifiers is roughly six-fold in
-end-to-end latency, and no single verifier is best on every instance. This release treats
-verifier choice as a per-instance decision: a small regression head predicts each
-verifier's regret from cheap pre-call features, a cost term discounts expensive verifiers,
-and exactly one verifier is called.
+![EfficientEval predicts relative verifier quality and selects one verifier using measured latency.](assets/method.png)
 
+## Quickstart
+
+Verify the frozen release on CPU with Python 3.12.
+
+```bash
+git clone https://github.com/zy06-learn/efficienteval.git
+cd efficienteval
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+bash reproduce.sh verify
 ```
-U_ij = T̂_ij · exp(−β · c_j / c_max)          one verifier call per instance
-T_ij = 1 + (Q_ij − max_k Q_ik)                regret supervision
-```
+
+`reproduce.sh verify` checks the artifact manifest and re-fits the Protocol B router from
+the frozen inputs. It must print a delta inside the tolerance in force. It takes under a minute on CPU and
+needs no GPU, no model downloads, and no corpus access.
 
 ## Highlights
 
@@ -48,6 +58,18 @@ T_ij = 1 + (Q_ij − max_k Q_ik)                regret supervision
   [Reproduction](#reproduction).
 
 ## How the router works
+
+A summary-factuality evaluation pipeline usually fixes one verifier and pays its cost on
+every instance. The cost spread across published verifiers is roughly six-fold in
+end-to-end latency, and no single verifier is best on every instance. This release treats
+verifier choice as a per-instance decision: a small regression head predicts each
+verifier's regret from cheap pre-call features, a cost term discounts expensive verifiers,
+and exactly one verifier is called.
+
+```
+U_ij = T̂_ij · exp(−β · c_j / c_max)          one verifier call per instance
+T_ij = 1 + (Q_ij − max_k Q_ik)                regret supervision
+```
 
 One pass, in the order the code runs it. Every step names the module that implements it, so
 this section doubles as a reading order.
@@ -235,24 +257,11 @@ summaries of one source document stay in one group. Five RAGTruth training rows 
 removed under a pre-declared content-hash rule because their canonical documents also occur
 in the CoGenSumm test split. The test side is left intact.
 
-## Quickstart
-
-```bash
-git clone https://github.com/zy06-learn/efficienteval.git
-cd efficienteval
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-bash reproduce.sh verify
-```
-
-`reproduce.sh verify` checks the artifact manifest and re-fits the Protocol B router from
-the frozen inputs. It must print a delta inside the tolerance in force. It takes under a minute on CPU and
-needs no GPU, no model downloads, and no corpus access.
-
 ## Repository layout
 
 ```
 .
+├── assets/                     method figure for this README
 ├── reproduce.sh                single entry point for every stage
 ├── tests/test_reproduction.py  manifest check and the reference-arm gate
 ├── docs/
